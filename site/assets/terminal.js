@@ -1,0 +1,129 @@
+// The interactive terminal in the hero. All output is added as text, never as HTML.
+(function () {
+  'use strict';
+
+  const root = document.querySelector('[data-terminal]');
+  if (!root) return;
+  const output = root.querySelector('[data-term-output]');
+  const form = root.querySelector('[data-term-form]');
+  const input = form.querySelector('input');
+
+  const links = {
+    resume: 'assets/Kunal-Madan-Resume.pdf',
+    linkedin: 'https://www.linkedin.com/in/kunal-madan-a0643a1ba/',
+    github: 'https://github.com/kunalm01',
+    ballast: 'https://github.com/kunalm01/ballast',
+    shushot: 'https://kunalm01.github.io/shushot/',
+    overlap: 'https://kunalm01.github.io/overlap/',
+    'cloud-janitor': 'https://github.com/kunalm01/cloud-janitor',
+  };
+
+  const commands = {
+    help: () => [
+      'about        who I am',
+      'experience   where I have worked',
+      'projects     things I have built',
+      'skills       what I work with',
+      'certs        certifications',
+      'contact      how to reach me',
+      'resume       download my resume',
+      'open <name>  ' + Object.keys(links).filter((k) => k !== 'resume').join(', '),
+      'theme        switch light or dark',
+      'clear        clear the screen',
+    ],
+    whoami: () => ['Kunal Madan, software engineer. Backend, cloud, AI systems.'],
+    about: () => [
+      'Computer Engineering, Thapar Institute (2020 to 2024).',
+      'SDE 2 at Kickdrum in Bengaluru.',
+      'I like the place where backend, cloud and AI meet.',
+    ],
+    experience: () => [
+      'Jul 2024 to now   SDE 1, then SDE 2, Kickdrum',
+      '  AI usage and cost analytics, MCP service with OAuth 2.0,',
+      '  AWS CDK infrastructure, event-driven alerting, React dashboards.',
+      'Jan to Jun 2024   SDE Intern, Kickdrum',
+      '  Built BookNest, a multi-tenant hotel booking engine on Azure.',
+    ],
+    projects: () => [
+      'ballast         slim Docker images',
+      'shushot         redact screenshots',
+      'overlap         meeting time finder',
+      'cloud-janitor   find idle AWS resources',
+      'market scanner  NSE setups (private)',
+      'Try: open shushot',
+    ],
+    skills: () => [
+      'Python, TypeScript, JavaScript, Java, SQL, C++',
+      'AWS, Azure, AWS CDK, Terraform, Docker, GitHub Actions',
+      'Node.js, FastAPI, Spring Boot, PostgreSQL, React, Next.js',
+      'LLM integrations, MCP, prompt engineering',
+    ],
+    certs: () => [
+      'AWS Machine Learning Engineer, Associate (Jan 2026 to Jan 2029)',
+      'AWS AI Practitioner (May 2025 to May 2028)',
+      'Claude Certified Architect, Foundations (May to Nov 2026)',
+    ],
+    contact: () => ['LinkedIn: open linkedin', 'GitHub:   open github'],
+    resume: () => { document.querySelector('a[download]').click(); return ['Downloading resume…']; },
+    theme: () => { window.portfolio.toggleTheme(); return ['Theme switched.']; },
+    open: (name) => {
+      if (name === 'resume') return commands.resume();
+      if (!Object.prototype.hasOwnProperty.call(links, name)) return ['Usage: open ' + Object.keys(links).join(' | ')];
+      window.open(links[name], '_blank', 'noopener');
+      return ['Opening ' + name + '…'];
+    },
+    sudo: () => ['Nice try. You already have read access.'],
+  };
+
+  const history = [];
+  let cursor = 0;
+
+  function print(text, className, prompt) {
+    const p = document.createElement('p');
+    if (className) p.className = className;
+    if (prompt) {
+      const s = document.createElement('span');
+      s.className = 'prompt';
+      s.textContent = '$ ';
+      p.appendChild(s);
+    }
+    p.appendChild(document.createTextNode(text));
+    output.appendChild(p);
+    return p;
+  }
+
+  function run(raw) {
+    const line = raw.trim();
+    if (!line) return;
+    history.push(line);
+    cursor = history.length;
+    const [name, ...args] = line.toLowerCase().split(/\s+/);
+    if (name === 'clear') { output.textContent = ''; return; }
+    const echo = print(line, '', true);
+    if (Object.prototype.hasOwnProperty.call(commands, name)) {
+      print(commands[name](args[0]).join('\n'));
+    } else {
+      print('command not found: ' + name + '. Try help.', 'muted');
+    }
+    output.scrollTop = echo.offsetTop - output.offsetTop - 8;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    run(input.value);
+    input.value = '';
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' && cursor > 0) {
+      e.preventDefault();
+      input.value = history[--cursor];
+    } else if (e.key === 'ArrowDown' && cursor < history.length) {
+      e.preventDefault();
+      input.value = history[++cursor] || '';
+    } else if (e.key === 'Tab' && !e.shiftKey && input.value.trim()) {
+      const hit = Object.keys(commands).concat('clear').find((c) => c.startsWith(input.value.trim().toLowerCase()));
+      if (hit && hit !== input.value) { e.preventDefault(); input.value = hit; }
+    }
+  });
+  root.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => run(b.dataset.cmd)));
+})();
