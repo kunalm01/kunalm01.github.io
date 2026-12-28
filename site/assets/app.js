@@ -29,6 +29,22 @@
   });
   $('[data-year]').textContent = String(new Date().getFullYear());
 
+  // Section menu on narrow screens
+  const header = $('.nav');
+  const menu = $('.menu-button');
+  const setMenu = (open) => {
+    header.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  };
+  menu.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+  $('#site-nav').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('pointerdown', (e) => { if (!header.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !header.classList.contains('open')) return;
+    setMenu(false);
+    menu.focus({ preventScroll: true });
+  });
+
   // Scroll progress
   const bar = $('.progress span');
   function onScroll() {

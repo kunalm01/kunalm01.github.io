@@ -42,7 +42,7 @@
 
   <header class="nav">
     <a class="logo" href="#top" aria-label="Kunal Madan, back to top"><span aria-hidden="true">&gt;_</span> kunal.madan</a>
-    <nav aria-label="Sections">
+    <nav id="site-nav" aria-label="Sections">
       <a href="#ai">AI</a>
       <a href="#work">Work</a>
       <a href="#lab">Architecture</a>
@@ -52,6 +52,9 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
+      <button type="button" class="chip menu-button js-only" aria-expanded="false" aria-controls="site-nav" aria-label="Sections menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <button type="button" class="chip js-only" data-open-palette aria-label="Open command menu"><kbd data-modkey>Ctrl</kbd><kbd>K</kbd></button>
       <button type="button" class="theme-switch" role="switch" aria-checked="false" data-theme-toggle aria-label="Light mode">
         <span class="knob" aria-hidden="true"></span>
