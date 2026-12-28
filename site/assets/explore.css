@@ -36,3 +36,7 @@ html:not(.js) .evidence { display: none; }
   .summary dl > div, .evidence li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .summary { padding: 18px; }
 }
+
+@media (max-width: 420px) {
+  .summary h2 { font-size: 20px; }
+}

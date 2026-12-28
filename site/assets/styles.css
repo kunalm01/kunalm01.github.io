@@ -256,3 +256,9 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--m
 @media (min-width: 641px) {
   html.js { scroll-padding-bottom: 40px; }
 }
+
+/* text links are too short to tap comfortably on a phone */
+@media (pointer: coarse) {
+  .logo, .socials a, .card .links a { display: inline-block; padding-block: 7px; }
+  .certs a { padding-block: 7px; }
+}

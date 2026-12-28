@@ -30,18 +30,61 @@
 .fx-tags li { opacity: 0; translate: 0 10px; }
 .fx-tags.fx-tags-in li { opacity: 1; translate: 0 0; transition: opacity .45s ease, translate .45s cubic-bezier(.2, .7, .3, 1); }
 
-/* heading decode */
-.fx-decode { position: relative; display: inline-block; }
-.fx-decode-real { color: transparent; }
-.fx-decode-over {
+/* text decode */
+.fx-w { position: relative; pointer-events: none; }
+.fx-w-real { color: transparent; }
+.fx-w-clip .fx-w-real { visibility: hidden; }
+.fx-w-over {
   position: absolute; left: 0; top: 0; width: 100%;
-  overflow: hidden; white-space: nowrap; color: var(--text);
-  pointer-events: none; -webkit-user-select: none; user-select: none;
+  overflow: hidden; white-space: nowrap; line-height: normal;
+  -webkit-user-select: none; user-select: none;
 }
+.fx-w-clip .fx-w-done { color: var(--accent); }
+.fx-w-noise { color: var(--accent); opacity: .85; }
+
+/* hover */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .what ul li { transition: translate .25s, color .25s; }
+  .what ul li:hover { translate: 6px 0; color: var(--text); }
+  .what ul li:hover::before { content: "\25B8"; text-shadow: 0 0 10px var(--accent); }
+
+  .tags li { transition: translate .2s, color .2s, border-color .2s, box-shadow .2s; }
+  .fx-tags.fx-tags-in li { transition: opacity .45s, translate .45s cubic-bezier(.2, .7, .3, 1); }
+  .tags li:hover { translate: 0 -3px; color: var(--accent); border-color: var(--accent); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 25%, transparent); }
+
+  .reveal-ready .skill.reveal, .skill { transition: opacity .7s, transform .7s, translate .25s, border-color .25s, box-shadow .25s; }
+  .skill:hover { translate: 0 -5px; border-color: var(--accent); box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+  .reveal-ready .certs li.reveal, .certs li, .earlier li { transition: opacity .7s, transform .7s, translate .25s, border-color .25s; }
+  .certs li:hover, .earlier li:hover { translate: 8px 0; border-top-color: var(--accent); }
+
+  .card { box-shadow: 0 0 0 transparent; }
+  .card:hover { box-shadow: 0 18px 44px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .card .art :is(rect, path, circle) { transform-box: fill-box; transform-origin: left center; }
+  .card:hover .art :is(rect.a1, rect.a2, rect.a3) { animation: fx-build .7s cubic-bezier(.2, .7, .3, 1) both; }
+  .card:hover .art :is(rect, path):nth-of-type(2n) { animation-delay: .08s; }
+  .card:hover .art :is(rect, path):nth-of-type(3n) { animation-delay: .16s; }
+  .card:hover .art path.a1 { animation: fx-turn 1s cubic-bezier(.4, 0, .2, 1); transform-origin: left bottom; }
+  .card:hover .art .band { animation: fx-march .5s linear infinite; }
+  .card:hover .art .stroke { stroke-dasharray: 420; animation: fx-draw 1.2s ease both; }
+  .card .links a { display: inline-block; transition: translate .2s; }
+  .card .links a:hover { translate: 0 -2px; }
+
+  .nav nav a { position: relative; }
+  .nav nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: var(--accent); scale: 0 1; transform-origin: left; transition: scale .25s; }
+  .nav nav a:hover::after { scale: 1 1; }
+
+  .portrait { transition: translate .3s, box-shadow .3s, border-color .3s; }
+  .portrait:hover { translate: 0 -4px; border-color: var(--accent); box-shadow: 0 0 44px color-mix(in srgb, var(--accent) 35%, transparent); }
+}
+@keyframes fx-build { from { scale: .15 1; } to { scale: 1 1; } }
+@keyframes fx-turn { to { rotate: 360deg; } }
+@keyframes fx-march { to { stroke-dashoffset: -10; } }
+@keyframes fx-draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
 
 @media (forced-colors: active) {
-  .fx-decode-over { display: none; }
-  .fx-decode-real { color: inherit; }
+  .fx-w-over { display: none; }
+  .fx-w-real { color: inherit; visibility: visible; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -50,7 +93,7 @@
 }
 
 @media print {
-  .fx-glow, .fx-decode-over, .fx-timeline .what::after { display: none; }
+  .fx-glow, .fx-w-over, .fx-timeline .what::after { display: none; }
   .fx-tags li { opacity: 1; translate: none; }
-  .fx-decode-real { color: inherit; }
+  .fx-w-real { color: inherit; visibility: visible; }
 }

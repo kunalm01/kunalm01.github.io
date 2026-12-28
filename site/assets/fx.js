@@ -143,56 +143,127 @@
     }, 120 + items.length * 45 + 600);
   });
 
-  /* ---------- section headings "decode" ---------- */
-  // The real text never changes: it turns transparent and a hidden-from-screen-readers
-  // copy scrambles on top of it, then the copy is removed and the original node put back.
-  const GLYPHS = 'abcdeghknopqrsuvxyz0123456789<>/_#*';
-  const running = new Set();
+  /* ---------- text "decrypts" into place ---------- */
+  // Each word turns transparent while a copy, hidden from screen readers, scrambles on top
+  // of it. The words keep their real width so nothing moves, and the original text node
+  // is put back afterwards.
+  const GLYPHS = '01<>/\\{}[]#$%&*=+_?!ABCDEF';
+  const WORD_MS = 420;
+  const jobs = new Set();
+  let loop = 0;
+  let painted = 0;
 
-  function decode(heading) {
-    const node = Array.from(heading.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-    if (!node) return;
-    const word = node.textContent.trim();
-    const box = make('span', 'fx-decode');
-    const real = make('span', 'fx-decode-real');
-    const over = make('span', 'fx-decode-over');
-    over.setAttribute('aria-hidden', 'true');
-    heading.replaceChild(box, node);
-    real.appendChild(node);
-    box.append(real, over);
+  const noise = (n) => Array.from({ length: n }, () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]).join('');
 
-    const DURATION = 700;
-    const start = performance.now();
-    let frame = 0;
-    let painted = 0;
-    let timer = 0;
-    const finish = () => {
-      cancelAnimationFrame(frame);
-      clearTimeout(timer);
-      running.delete(finish);
-      if (box.parentNode) box.parentNode.replaceChild(node, box);
-    };
-    const step = (now) => {
-      const t = (now - start) / DURATION;
-      if (t >= 1) return finish();
-      if (now - painted > 45) {
-        painted = now;
-        const fixed = Math.floor(clamp(t, 0, 1) * word.length);
-        let text = word.slice(0, fixed);
-        for (let i = fixed; i < word.length; i++) {
-          text += word[i] === ' ' ? ' ' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-        }
-        over.textContent = text;
-      }
-      frame = requestAnimationFrame(step);
-    };
-    running.add(finish);
-    timer = setTimeout(finish, DURATION + 300); // in case animation frames are paused
-    step(start);
+  function finish(job) {
+    if (!jobs.delete(job)) return;
+    clearTimeout(job.timer);
+    job.parts.forEach(({ node, pieces }) => {
+      if (pieces[0].parentNode) pieces[0].parentNode.insertBefore(node, pieces[0]);
+      pieces.forEach((piece) => piece.remove());
+    });
   }
 
-  once($$('main h2'), { threshold: 0.6 }, decode);
-  const finishAll = () => Array.from(running).forEach((finish) => finish());
+  function paint(job, now) {
+    const t = now - job.start;
+    if (t >= job.duration) return finish(job);
+    const gap = job.words.length > 1 ? (job.duration - WORD_MS) / (job.words.length - 1) : 0;
+    job.words.forEach((w, i) => {
+      const fixed = Math.floor(clamp((t - i * gap) / WORD_MS, 0, 1) * w.text.length);
+      w.done.textContent = w.text.slice(0, fixed);
+      w.rest.textContent = noise(w.text.length - fixed);
+    });
+  }
+
+  function step(now) {
+    if (now - painted > 45) {
+      painted = now;
+      jobs.forEach((job) => paint(job, now));
+    }
+    loop = jobs.size ? requestAnimationFrame(step) : 0;
+  }
+
+  function decode(el) {
+    if (document.hidden || !el.getClientRects().length) return;
+    jobs.forEach((job) => { if (job.el.contains(el) || el.contains(job.el)) finish(job); });
+
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const parent = walker.currentNode.parentElement;
+      if (walker.currentNode.textContent.trim() && !parent.closest('[aria-hidden="true"], svg, button') && parent.getClientRects().length) {
+        nodes.push(walker.currentNode);
+      }
+    }
+
+    const job = { el, words: [], parts: [] };
+    nodes.forEach((node) => {
+      const color = getComputedStyle(node.parentElement).color;
+      const clipped = color === 'rgba(0, 0, 0, 0)'; // the gradient name
+      const fragment = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).filter(Boolean).forEach((text) => {
+        if (!text.trim()) { fragment.append(text); return; }
+        const word = make('span', clipped ? 'fx-w fx-w-clip' : 'fx-w');
+        const real = make('span', 'fx-w-real');
+        const over = make('span', 'fx-w-over');
+        const done = make('span', 'fx-w-done');
+        const rest = make('span', 'fx-w-noise');
+        real.textContent = text;
+        over.setAttribute('aria-hidden', 'true');
+        if (!clipped) done.style.color = color;
+        rest.textContent = noise(text.length);
+        over.append(done, rest);
+        word.append(real, over);
+        fragment.append(word);
+        job.words.push({ text, done, rest });
+      });
+      const pieces = Array.from(fragment.childNodes);
+      node.parentNode.replaceChild(fragment, node);
+      job.parts.push({ node, pieces });
+    });
+    if (!job.words.length) return;
+
+    job.duration = Math.min(1500, 500 + job.words.length * 22);
+    job.start = performance.now();
+    job.timer = setTimeout(() => finish(job), job.duration + 300); // in case frames are paused
+    jobs.add(job);
+    if (!loop) loop = requestAnimationFrame(step);
+  }
+
+  const TEXT = ['main h1 .line', '.eyebrow', '.lede', 'main h2', 'main h3', '.timeline .org', '.what li', '.card > p:not(.links)',
+    '.arch-intro', '.about-grid p', '.contact .big', '.earlier li', '.certs li', '.section-note'].join(',');
+  once($$(TEXT), { threshold: 0.2 }, decode);
+
+  // Again when the wording changes: plain/technical, or a box in a diagram
+  const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+  window.addEventListener('lenschange', () => setTimeout(() => {
+    $$(TEXT).filter((el) => el.querySelector('.lens-tech') && onScreen(el)).forEach(decode);
+  }, 60));
+  const arch = document.querySelector('[data-arch]');
+  if (arch) {
+    arch.addEventListener('click', (e) => {
+      if (e.target.closest('.arch-tab')) decode(arch.querySelector('.arch-intro'));
+      if (e.target.closest('.arch-node, .arch-arrow, .arch-tab')) decode(arch.querySelector('.arch-detail'));
+    });
+  }
+
+  // And on hover
+  if (mouse) {
+    const hover = (selector, target) => $$(selector).forEach((el) => {
+      el.addEventListener('pointerenter', () => {
+        const goal = target ? el.querySelector(target) : el;
+        if (goal && !Array.from(jobs).some((job) => job.el === goal)) decode(goal);
+      });
+    });
+    hover('.nav nav a');
+    hover('main h2');
+    hover('.card', 'h3');
+    hover('.skill', 'h3');
+    hover('.what h3');
+    hover('.earlier li');
+  }
+
+  const finishAll = () => Array.from(jobs).forEach(finish);
   document.addEventListener('visibilitychange', finishAll);
   window.addEventListener('beforeprint', finishAll);
 })();

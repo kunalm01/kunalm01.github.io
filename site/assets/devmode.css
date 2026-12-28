@@ -58,3 +58,11 @@ html:not(.js) .theme-switch { display: none; }
   .js body { padding-bottom: 0; }
   .theme-switch { transform: scale(.92); }
 }
+
+@media (pointer: coarse) {
+  .statusbar button { align-self: stretch; }
+}
+
+@media (max-width: 420px) {
+  .ed-bar button { padding-inline: 9px; }
+}
