@@ -52,29 +52,6 @@
     revealables.forEach((el) => el.classList.add('in'));
   }
 
-  // Typed headline
-  const typed = $('[data-typed]');
-  const phrases = ['backend services', 'full-stack apps', 'serverless systems', 'AI features', 'developer tools'];
-  if (!reduced) {
-    let phrase = 0;
-    let length = phrases[0].length;
-    let deleting = true;
-    const tick = () => {
-      const text = phrases[phrase];
-      length += deleting ? -1 : 1;
-      typed.textContent = text.slice(0, length);
-      let wait = deleting ? 35 : 70;
-      if (!deleting && length === text.length) {
-        // Stop after one full cycle so nothing keeps moving next to the text being read
-        if (phrase === 0) return;
-        deleting = true; wait = 1900;
-      }
-      else if (deleting && length === 0) { deleting = false; phrase = (phrase + 1) % phrases.length; wait = 250; }
-      setTimeout(tick, wait);
-    };
-    setTimeout(tick, 1900);
-  }
-
   // Card spotlight and tilt (mouse only)
   if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     $$('[data-tilt]').forEach((card) => {
@@ -120,10 +97,10 @@
     ['Switch light / dark', () => $('[data-theme-toggle]').click()],
     ['Open LinkedIn', open('https://www.linkedin.com/in/kunal-madan-a0643a1ba/')],
     ['Open GitHub', open('https://github.com/kunalm01')],
-    ['Open ballast', open('https://github.com/kunalm01/ballast')],
-    ['Open shushot', open('https://kunalm01.github.io/shushot/')],
-    ['Open overlap', open('https://kunalm01.github.io/overlap/')],
-    ['Open cloud-janitor', open('https://github.com/kunalm01/cloud-janitor')],
+    ['Open Ballast', open('https://github.com/kunalm01/ballast')],
+    ['Open Shushot', open('https://kunalm01.github.io/shushot/')],
+    ['Open Overlap', open('https://kunalm01.github.io/overlap/')],
+    ['Open Cloud Janitor', open('https://github.com/kunalm01/cloud-janitor')],
   ];
   let matches = commands;
   let selected = 0;

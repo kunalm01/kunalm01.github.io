@@ -230,38 +230,8 @@
     if (!loop) loop = requestAnimationFrame(step);
   }
 
-  const TEXT = ['main h1 .line', '.eyebrow', '.lede', 'main h2', 'main h3', '.timeline .org', '.what li', '.card > p:not(.links)',
-    '.arch-intro', '.about-grid p', '.contact .big', '.earlier li', '.certs li', '.section-note'].join(',');
-  once($$(TEXT), { threshold: 0.2 }, decode);
-
-  // Again when the wording changes: plain/technical, or a box in a diagram
-  const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
-  window.addEventListener('lenschange', () => setTimeout(() => {
-    $$(TEXT).filter((el) => el.querySelector('.lens-tech') && onScreen(el)).forEach(decode);
-  }, 60));
-  const arch = document.querySelector('[data-arch]');
-  if (arch) {
-    arch.addEventListener('click', (e) => {
-      if (e.target.closest('.arch-tab')) decode(arch.querySelector('.arch-intro'));
-      if (e.target.closest('.arch-node, .arch-arrow, .arch-tab')) decode(arch.querySelector('.arch-detail'));
-    });
-  }
-
-  // And on hover
-  if (mouse) {
-    const hover = (selector, target) => $$(selector).forEach((el) => {
-      el.addEventListener('pointerenter', () => {
-        const goal = target ? el.querySelector(target) : el;
-        if (goal && !Array.from(jobs).some((job) => job.el === goal)) decode(goal);
-      });
-    });
-    hover('.nav nav a');
-    hover('main h2');
-    hover('.card', 'h3');
-    hover('.skill', 'h3');
-    hover('.what h3');
-    hover('.earlier li');
-  }
+  // Main headings only, and only the first time each is seen
+  once($$('main h1 .line, main h2'), { threshold: 0.2 }, decode);
 
   const finishAll = () => Array.from(jobs).forEach(finish);
   document.addEventListener('visibilitychange', finishAll);

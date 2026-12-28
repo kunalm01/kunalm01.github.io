@@ -60,13 +60,8 @@
 
   .card { box-shadow: 0 0 0 transparent; }
   .card:hover { box-shadow: 0 18px 44px color-mix(in srgb, var(--accent) 16%, transparent); }
-  .card .art :is(rect, path, circle) { transform-box: fill-box; transform-origin: left center; }
-  .card:hover .art :is(rect.a1, rect.a2, rect.a3) { animation: fx-build .7s cubic-bezier(.2, .7, .3, 1) both; }
-  .card:hover .art :is(rect, path):nth-of-type(2n) { animation-delay: .08s; }
-  .card:hover .art :is(rect, path):nth-of-type(3n) { animation-delay: .16s; }
-  .card:hover .art path.a1 { animation: fx-turn 1s cubic-bezier(.4, 0, .2, 1); transform-origin: left bottom; }
-  .card:hover .art .band { animation: fx-march .5s linear infinite; }
-  .card:hover .art .stroke { stroke-dasharray: 420; animation: fx-draw 1.2s ease both; }
+  .card .icon { transition: scale .25s, rotate .25s, box-shadow .25s; }
+  .card:hover .icon { scale: 1.1; rotate: -4deg; box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 30%, transparent); }
   .card .links a { display: inline-block; transition: translate .2s; }
   .card .links a:hover { translate: 0 -2px; }
 
@@ -77,10 +72,6 @@
   .portrait { transition: translate .3s, box-shadow .3s, border-color .3s; }
   .portrait:hover { translate: 0 -4px; border-color: var(--accent); box-shadow: 0 0 44px color-mix(in srgb, var(--accent) 35%, transparent); }
 }
-@keyframes fx-build { from { scale: .15 1; } to { scale: 1 1; } }
-@keyframes fx-turn { to { rotate: 360deg; } }
-@keyframes fx-march { to { stroke-dashoffset: -10; } }
-@keyframes fx-draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
 
 @media (forced-colors: active) {
   .fx-w-over { display: none; }

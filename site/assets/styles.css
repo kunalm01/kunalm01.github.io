@@ -105,8 +105,8 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-radius: 4px;
 h1 { font-size: clamp(56px, 10vw, 112px); line-height: .95; letter-spacing: -.045em; margin: 20px 0 18px; }
 h1 .line { display: block; }
 h1 .accent { background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.typed { font: 500 clamp(17px, 2.4vw, 22px) var(--mono); min-height: 2.4em; }
-.typed [data-typed] { color: var(--accent); }
+.typed { font: 500 clamp(17px, 2.4vw, 22px) var(--mono); }
+.typed span { color: var(--accent); }
 .caret { animation: blink 1s steps(1) infinite; color: var(--accent); }
 @keyframes blink { 50% { opacity: 0; } }
 .lede { color: var(--muted); max-width: 50ch; margin: 6px 0 28px; }
@@ -163,17 +163,13 @@ h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.02em; margin-bottom: 3
 .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%); }
 .card:hover::after { opacity: 1; }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-.card h3 { font: 600 21px var(--mono); }
+.card h3 { font-size: 21px; letter-spacing: -.01em; }
+.card-top { display: flex; align-items: center; gap: 14px; }
+.icon { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 14px; color: var(--accent); background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent-3) 12%, transparent)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon .fill { fill: currentColor; fill-opacity: .35; stroke: none; }
 .card p { color: var(--muted); font-size: 15px; }
 .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 18px; font: 13px var(--mono); position: relative; z-index: 1; }
-.art { width: 100%; height: 90px; }
-.art .a0 { fill: var(--line); }
-.art .a1 { fill: var(--accent); }
-.art .a2 { fill: var(--accent-2); }
-.art .a3 { fill: var(--accent-3); }
-.art .band { fill: none; stroke: var(--accent-3); stroke-width: 2; stroke-dasharray: 5 5; }
-.art .stroke { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
-.art .faint { stroke: var(--accent-2); opacity: .6; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li { font: 12px var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--muted); }
 

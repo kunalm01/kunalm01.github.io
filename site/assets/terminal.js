@@ -49,10 +49,10 @@
       '  Built BookNest, a multi-tenant hotel booking engine on Azure.',
     ],
     projects: () => [
-      'ballast         slim Docker images',
-      'shushot         redact screenshots',
-      'overlap         meeting time finder',
-      'cloud-janitor   find idle AWS resources',
+      'Ballast         slim Docker images',
+      'Shushot         redact screenshots',
+      'Overlap         meeting time finder',
+      'Cloud Janitor   find idle AWS resources',
       'Try: open shushot',
     ],
     skills: () => [
