@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Kunal Madan · Software Engineer (Backend, Cloud, AI)</title>
-  <meta name="description" content="Kunal Madan is a software engineer in Bengaluru working on backend services, AWS infrastructure and AI usage analytics.">
-  <meta name="theme-color" content="#07090f">
+  <meta name="description" content="Kunal Madan is a software engineer in Bengaluru building backend services, serverless systems on AWS and AI features.">
+  <meta name="theme-color" content="#0f0d0a">
   <link rel="canonical" href="https://kunalm01.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kunalm01.github.io/">
@@ -16,10 +16,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/explore.css">
+  <link rel="stylesheet" href="assets/devmode.css">
+  <link rel="stylesheet" href="assets/arch.css">
+  <link rel="stylesheet" href="assets/fx.css">
+  <link rel="stylesheet" href="assets/hud.css">
   <script src="assets/theme.js"></script>
   <script src="assets/app.js" defer></script>
   <script src="assets/scene.js" defer></script>
   <script src="assets/terminal.js" defer></script>
+  <script src="assets/explore.js" defer></script>
+  <script src="assets/devmode.js" defer></script>
+  <script src="assets/arch.js" defer></script>
+  <script src="assets/fx.js" defer></script>
+  <script src="assets/hud.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +39,7 @@
     <a class="logo" href="#top" aria-label="Kunal Madan, back to top"><span aria-hidden="true">&gt;_</span> kunal.madan</a>
     <nav aria-label="Sections">
       <a href="#work">Work</a>
+      <a href="#lab">Architecture</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#about">About</a>
@@ -36,7 +47,11 @@
     </nav>
     <div class="nav-actions">
       <button type="button" class="chip js-only" data-open-palette aria-label="Open command menu"><kbd data-modkey>Ctrl</kbd><kbd>K</kbd></button>
-      <button type="button" class="chip js-only" data-theme-toggle aria-label="Switch colour theme"><span aria-hidden="true">◐</span></button>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" data-theme-toggle aria-label="Light mode">
+        <span class="knob" aria-hidden="true"></span>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+      </button>
       <a class="btn btn-small" href="assets/Kunal-Madan-Resume.pdf" download>Resume</a>
     </div>
   </header>
@@ -49,12 +64,20 @@
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Software Development Engineer 2 · Bengaluru, India</p>
           <h1><span class="line">Kunal</span> <span class="line accent">Madan</span></h1>
           <p class="typed">
-            <span class="sr-only">I build backend services, cloud infrastructure and AI usage analytics.</span>
+            <span class="sr-only">I build backend services, full-stack apps, serverless systems on AWS and AI features.</span>
             <span aria-hidden="true">I build <span data-typed>backend services</span><span class="caret">▍</span></span>
           </p>
-          <p class="lede">I work on the systems behind AI and cloud cost analytics: ingestion pipelines, MCP services, and the AWS infrastructure they run on.</p>
+          <p class="lede"><span class="lens-tech">I build backend APIs, serverless systems on AWS, web front ends and LLM features.</span><span class="lens-plain">I build web apps and AI tools, and keep them running in the cloud without wasting money.</span></p>
+          <div class="lens-row js-only">
+            <span id="lens-label">Explain it in</span>
+            <div class="lens-switch" role="group" aria-labelledby="lens-label">
+              <button type="button" data-lens-set="plain" aria-pressed="false">Plain English</button>
+              <button type="button" data-lens-set="tech" aria-pressed="true">Technical</button>
+            </div>
+          </div>
           <div class="cta">
             <a class="btn" href="assets/Kunal-Madan-Resume.pdf" download>Download resume</a>
+            <button type="button" class="btn btn-ghost js-only" data-open-summary>30-second summary</button>
             <a class="btn btn-ghost" href="#projects">See what I've built</a>
           </div>
           <ul class="socials">
@@ -68,7 +91,7 @@
           <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>kunal@portfolio: ~</span></div>
           <div class="term-body" data-term-output role="log" aria-live="polite" tabindex="0" aria-label="Terminal output">
             <p><span class="prompt">$</span> whoami</p>
-            <p>Kunal Madan, software engineer. Backend, cloud, AI systems.</p>
+            <p>Kunal Madan, software engineer. Backend, cloud, full-stack, AI.</p>
             <p class="muted js-only">Type <b>help</b> to explore, or tap a command below.</p>
           </div>
           <form class="term-form js-only" data-term-form autocomplete="off">
@@ -86,15 +109,6 @@
       </div>
     </section>
 
-    <section class="stats wrap" aria-label="Results from my work at Kickdrum">
-      <ul>
-        <li class="reveal"><strong data-count="34">34%</strong><span>AWS spend cut through RDS and EKS tuning</span></li>
-        <li class="reveal"><strong data-count="85">85%</strong><span>less report overhead with a Python and Claude CLI workflow</span></li>
-        <li class="reveal"><strong data-count="25">25%</strong><span>faster deployments after moving AWS CDK v1 to v2</span></li>
-        <li class="reveal"><strong data-count="20">20%</strong><span>faster page loads on React analytics dashboards</span></li>
-      </ul>
-    </section>
-
     <section id="work" class="block wrap">
       <h2 class="reveal"><span class="num">01</span> Experience</h2>
       <ol class="timeline">
@@ -104,12 +118,13 @@
             <h3>Software Development Engineer (SDE 1 → SDE 2)</h3>
             <p class="org">Kickdrum · Bengaluru</p>
             <ul>
-              <li><b>AI usage analytics.</b> Architected a multi-tenant telemetry and cost optimisation platform that ingests and normalises LLM usage data from AI providers into one view of spend.</li>
-              <li><b>Agentic access.</b> Built an MCP-compatible backend service that gives external clients secure access to that telemetry through OAuth 2.0.</li>
-              <li><b>Cloud cost engine.</b> Led the backend evolution of a cost intelligence engine from a Node.js analysis core to a scalable pipeline over AWS Cost and Usage Report data.</li>
-              <li><b>Real-time signals.</b> Built event-driven workflows with EventBridge and Step Functions for anomaly detection and alerting.</li>
-              <li><b>Infrastructure.</b> Wrote AWS CDK (Python) for VPC-isolated compute and PostgreSQL, with CI/CD in GitHub Actions, plus on-call support and root-cause analysis.</li>
-              <li><b>Frontend.</b> Built React dashboards for real-time analytics, with 25% less render time.</li>
+              <li><b>AI usage analytics.</b> <span class="lens-tech">Architected a multi-tenant platform that unifies LLM usage and spend across AI providers.</span><span class="lens-plain">Designed a system that shows what an organisation spends across AI services.</span></li>
+              <li><b>Agent access.</b> <span class="lens-tech">Built an MCP service with OAuth 2.0 so AI agents can query that data securely.</span><span class="lens-plain">Built a secure way for AI assistants to ask about that data.</span></li>
+              <li><b>Cloud cost.</b> <span class="lens-tech">Led a cost engine from a Node.js core to a pipeline over AWS Cost and Usage Reports. RDS and EKS tuning cut spend by 34%.</span><span class="lens-plain">Grew a cloud-bill analyser to handle more data, and lowered a cloud bill by 34%.</span></li>
+              <li><b>Alerting.</b> <span class="lens-tech">Built anomaly detection and alerts with EventBridge and Step Functions.</span><span class="lens-plain">Set up automatic alerts for unusual activity.</span></li>
+              <li><b>Reporting.</b> <span class="lens-tech">A Python and Claude CLI workflow cut report overhead by 85%.</span><span class="lens-plain">Automated reporting, with 85% less effort.</span></li>
+              <li><b>Infrastructure.</b> <span class="lens-tech">AWS CDK (Python), VPC-isolated compute, PostgreSQL and CI/CD. Moving CDK v1 to v2 made deployments 25% faster.</span><span class="lens-plain">Set up servers and databases as code, and made rollouts 25% quicker.</span></li>
+              <li><b>Frontend.</b> <span class="lens-tech">React analytics dashboards: 20% faster page loads, 25% less render time.</span><span class="lens-plain">Made reporting screens load and respond faster.</span></li>
             </ul>
           </div>
         </li>
@@ -119,8 +134,8 @@
             <h3>SDE Intern</h3>
             <p class="org">Kickdrum · Bengaluru</p>
             <ul>
-              <li>Completed a 16-week full-stack programme: TypeScript, React, Java, Spring Boot, Node.js and Azure.</li>
-              <li>Built <b>BookNest</b>, a multi-tenant hotel booking engine, deployed on Azure and designed to handle over 1,000 concurrent users.</li>
+              <li><span class="lens-tech">16-week full-stack programme: React, Java Spring Boot, Node.js and Azure.</span><span class="lens-plain">16 weeks of hands-on training in web, servers and cloud.</span></li>
+              <li><span class="lens-tech">Built <b>BookNest</b>, a multi-tenant hotel booking engine designed for 1,000+ concurrent users.</span><span class="lens-plain">Built <b>BookNest</b>, a hotel booking site designed for over 1,000 people at once.</span></li>
             </ul>
           </div>
         </li>
@@ -132,50 +147,36 @@
           </div>
         </li>
       </ol>
+    </section>
 
-      <figure class="pipeline reveal">
-        <figcaption>The shape of system I like building <span class="muted">(a simplified, generic sketch)</span></figcaption>
-        <div class="flow" role="img" aria-label="Data flows from AI and cloud providers to ingestion, then normalisation, then PostgreSQL, and out to an API, an MCP service and dashboards.">
-          <div class="node">AI &amp; cloud<br>providers</div>
-          <div class="wire" aria-hidden="true"></div>
-          <div class="node">Ingestion<br>pipelines</div>
-          <div class="wire" aria-hidden="true"></div>
-          <div class="node">Normalise<br>&amp; enrich</div>
-          <div class="wire" aria-hidden="true"></div>
-          <div class="node node-store">PostgreSQL</div>
-          <div class="wire" aria-hidden="true"></div>
-          <div class="node-stack">
-            <div class="node">Analytics API</div>
-            <div class="node">MCP + OAuth 2.0</div>
-            <div class="node">Dashboards</div>
-          </div>
-        </div>
-      </figure>
+    <section id="lab" class="block wrap">
+      <h2 class="reveal"><span class="num">02</span> Architecture</h2>
+      <div data-arch></div>
+      <noscript><p class="muted">The interactive architecture diagrams need JavaScript.</p></noscript>
     </section>
 
     <section id="projects" class="block wrap">
-      <h2 class="reveal"><span class="num">02</span> Projects</h2>
-      <p class="section-note reveal">Personal tools, built with AI-assisted development.</p>
+      <h2 class="reveal"><span class="num">03</span> Projects</h2>
       <div class="cards">
-        <article class="card card-wide reveal" data-tilt>
+        <article class="card reveal" data-tilt>
           <svg class="art" viewBox="0 0 320 90" aria-hidden="true">
             <rect class="a1" x="0" y="8" width="310" height="14" rx="3"/><rect class="a2" x="0" y="30" width="232" height="14" rx="3"/>
             <rect class="a2" x="0" y="52" width="150" height="14" rx="3"/><rect class="a3" x="0" y="74" width="70" height="14" rx="3"/>
           </svg>
           <h3>ballast</h3>
-          <p>Finds the dead weight in Docker images and Dockerfiles, estimates what each fix saves, and shows the line to change. Ships as a CLI, a local web UI and a GitHub Action.</p>
+          <p><span class="lens-tech">Finds wasted space and risks in Docker images, and shows the line to fix.</span><span class="lens-plain">Makes bloated software packages smaller.</span></p>
           <ul class="tags"><li>Python</li><li>Docker</li><li>GitHub Actions</li></ul>
           <p class="links"><a href="https://kunalm01.github.io/ballast/" target="_blank" rel="noopener">Sample report ↗</a><a href="https://github.com/kunalm01/ballast" target="_blank" rel="noopener">Source ↗</a></p>
         </article>
 
-        <article class="card card-wide reveal" data-tilt>
+        <article class="card reveal" data-tilt>
           <svg class="art" viewBox="0 0 320 90" aria-hidden="true">
             <rect class="a0" x="0" y="10" width="200" height="10" rx="3"/><rect class="a3" x="208" y="8" width="90" height="14" rx="2"/>
             <rect class="a0" x="0" y="40" width="90" height="10" rx="3"/><rect class="a3" x="98" y="38" width="140" height="14" rx="2"/>
             <rect class="a0" x="0" y="70" width="160" height="10" rx="3"/><rect class="a3" x="168" y="68" width="70" height="14" rx="2"/>
           </svg>
           <h3>shushot</h3>
-          <p>Covers phone numbers, ID numbers, keys, faces and QR codes in screenshots. OCR in English and Hindi runs in your browser, so the image is never uploaded.</p>
+          <p><span class="lens-tech">Redacts phone numbers, IDs, keys and faces in screenshots, right in your browser.</span><span class="lens-plain">Hides private details in screenshots. Nothing is uploaded.</span></p>
           <ul class="tags"><li>JavaScript</li><li>Tesseract.js</li><li>MediaPipe</li><li>Playwright</li></ul>
           <p class="links"><a href="https://kunalm01.github.io/shushot/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/kunalm01/shushot" target="_blank" rel="noopener">Source ↗</a></p>
         </article>
@@ -188,7 +189,7 @@
             <rect class="band" x="112" y="4" width="66" height="84" rx="4"/>
           </svg>
           <h3>overlap</h3>
-          <p>Finds the hours a distributed team is actually online, with calendar import and a shareable link. No runtime dependencies.</p>
+          <p><span class="lens-tech">Shows the best meeting window across time zones, shared as one link.</span><span class="lens-plain">Finds a meeting time that works across countries.</span></p>
           <ul class="tags"><li>JavaScript</li><li>node:test</li><li>GitHub Pages</li></ul>
           <p class="links"><a href="https://kunalm01.github.io/overlap/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/kunalm01/overlap" target="_blank" rel="noopener">Source ↗</a></p>
         </article>
@@ -199,35 +200,28 @@
             <rect class="a2" x="110" y="16" width="190" height="10" rx="3"/><rect class="a0" x="110" y="40" width="140" height="10" rx="3"/><rect class="a0" x="110" y="64" width="96" height="10" rx="3"/>
           </svg>
           <h3>cloud-janitor</h3>
-          <p>Read-only scanner for idle and orphaned AWS resources, with an estimated monthly cost on each one. The allowed API operations are enforced in code.</p>
+          <p><span class="lens-tech">Read-only AWS scanner that puts a price on idle resources.</span><span class="lens-plain">Finds forgotten cloud resources that still cost money.</span></p>
           <ul class="tags"><li>Python</li><li>boto3</li><li>AWS</li></ul>
           <p class="links"><a href="https://github.com/kunalm01/cloud-janitor" target="_blank" rel="noopener">Source ↗</a></p>
-        </article>
-
-        <article class="card reveal" data-tilt>
-          <svg class="art" viewBox="0 0 320 90" aria-hidden="true">
-            <path class="stroke" d="M0 70L34 58L62 66L100 34L132 48L170 22L204 40L246 30L282 46L320 12"/>
-            <path class="stroke faint" d="M0 82L60 76L120 62L180 52L240 46L320 34"/>
-          </svg>
-          <h3>Market scanner</h3>
-          <p>Scheduled Python scans of NSE stocks for swing-trade setups, with backtests and a web dashboard. It places no orders and is not financial advice.</p>
-          <ul class="tags"><li>Python</li><li>pandas</li><li>GitHub Actions</li></ul>
-          <p class="links"><span class="muted">Private repository</span></p>
         </article>
       </div>
 
       <div class="earlier reveal">
-        <h3>Earlier machine learning work</h3>
+        <h3>More on GitHub</h3>
         <ul>
-          <li><a href="https://github.com/kunalm01/Vehicle-Classification" target="_blank" rel="noopener">Vehicle classification ↗</a><span>Transfer-learning image classifier across six vehicle classes.</span></li>
-          <li><b>Movie recommender</b><span>Content-based recommendations from plot, genres, keywords, lead cast and director.</span></li>
-          <li><a href="https://github.com/kunalm01/Calories-Burnt-Calculator" target="_blank" rel="noopener">Calories burnt calculator ↗</a><span>Regression model behind a small Streamlit app.</span></li>
+          <li><a href="https://github.com/kunalm01/eng2hin-voice-translator" target="_blank" rel="noopener">Voice translator ↗</a><span>Live English speech to Hindi</span></li>
+          <li><a href="https://github.com/kunalm01/Vehicle-Classification" target="_blank" rel="noopener">Vehicle classification ↗</a><span>InceptionV3, six vehicle classes</span></li>
+          <li><b>Movie recommender</b><span>Content-based recommendations</span></li>
+          <li><a href="https://github.com/kunalm01/Car-Price-Prediction" target="_blank" rel="noopener">Car price prediction ↗</a><span>Used-car price regression</span></li>
+          <li><a href="https://github.com/kunalm01/Calories-Burnt-Calculator" target="_blank" rel="noopener">Calories burnt calculator ↗</a><span>Regression with a Streamlit app</span></li>
+          <li><a href="https://github.com/kunalm01/Comment-Toxicity" target="_blank" rel="noopener">Comment toxicity ↗</a><span>LSTM text classifier</span></li>
         </ul>
       </div>
     </section>
 
     <section id="skills" class="block wrap">
-      <h2 class="reveal"><span class="num">03</span> Skills</h2>
+      <h2 class="reveal"><span class="num">04</span> Skills</h2>
+      <p class="section-note reveal js-only">Pick a skill to see where I've used it.</p>
       <div class="skills">
         <div class="skill reveal"><h3>Languages</h3><ul class="tags"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>SQL</li><li>C++</li></ul></div>
         <div class="skill reveal"><h3>Cloud &amp; DevOps</h3><ul class="tags"><li>AWS</li><li>Azure</li><li>AWS CDK</li><li>Terraform</li><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li></ul></div>
@@ -236,29 +230,30 @@
         <div class="skill reveal"><h3>Frontend</h3><ul class="tags"><li>React</li><li>Next.js</li><li>Redux</li><li>HTML</li><li>CSS</li><li>MUI</li></ul></div>
         <div class="skill reveal"><h3>AI</h3><ul class="tags"><li>LLM integrations</li><li>MCP</li><li>GenAI applications</li><li>Prompt engineering</li><li>Claude Code</li><li>Cursor</li><li>GitHub Copilot</li></ul></div>
       </div>
+      <div class="evidence reveal" aria-live="polite"></div>
 
       <h3 class="sub reveal">Certifications</h3>
       <ul class="certs">
         <li class="reveal"><b>AWS Certified Machine Learning Engineer – Associate</b><span>Jan 2026 – Jan 2029</span></li>
         <li class="reveal"><b>AWS Certified AI Practitioner</b><span>May 2025 – May 2028</span></li>
-        <li class="reveal"><b>Claude Certified Architect – Foundations</b><span>Valid May 2026 – Nov 2026 · <a href="https://verify.skilljar.com/c/kokipuezq4vk" target="_blank" rel="noopener">verify ↗</a></span></li>
+        <li class="reveal"><b>Claude Certified Architect – Foundations</b><span>Expired Nov 2026 (valid from May 2026) · <a href="https://verify.skilljar.com/c/kokipuezq4vk" target="_blank" rel="noopener">verify ↗</a></span></li>
       </ul>
     </section>
 
     <section id="about" class="block wrap about">
-      <h2 class="reveal"><span class="num">04</span> About</h2>
+      <h2 class="reveal"><span class="num">05</span> About</h2>
       <div class="about-grid">
         <img class="portrait reveal" src="assets/portrait.jpg" width="640" height="640" alt="Portrait of Kunal Madan" loading="lazy">
         <div class="reveal">
-          <p>I'm a Computer Engineering graduate from Thapar Institute. During my degree I got interested in AI, machine learning and data science, studied deep learning and predictive analytics, and spent a lot of time on data structures and algorithms (global rank under 3000 on GeeksforGeeks).</p>
-          <p>I joined Kickdrum as an intern in January 2024 and have since moved up to SDE 2. Most of my work is where backend, cloud and AI meet: getting messy usage data in, making it reliable, and making it useful to people and agents.</p>
-          <p>I like learning new things and shipping small tools that solve a real annoyance end to end.</p>
+          <p>Computer Engineering graduate from Thapar Institute, where I got into AI and machine learning and spent a lot of time on data structures and algorithms (global rank under 3000 on GeeksforGeeks).</p>
+          <p>I joined Kickdrum as an intern in 2024 and now work as an SDE 2, where backend, cloud and AI meet.</p>
         </div>
       </div>
+      <div class="editor reveal" data-editor></div>
     </section>
 
     <section id="contact" class="block wrap contact">
-      <h2 class="reveal"><span class="num">05</span> Contact</h2>
+      <h2 class="reveal"><span class="num">06</span> Contact</h2>
       <p class="big reveal">Hiring, or want to talk about backend, cloud or AI systems?</p>
       <div class="cta reveal">
         <a class="btn" href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
@@ -273,7 +268,40 @@
 
   <footer class="wrap">
     <p>© <span data-year>2026</span> Kunal Madan. Plain HTML, CSS and JavaScript. No trackers, no cookies.</p>
+    <p><button type="button" class="chip js-only" data-open-hud>Under the hood</button></p>
   </footer>
+
+  <dialog class="summary" aria-labelledby="summary-title">
+    <header><h2 id="summary-title">Kunal Madan in 30 seconds</h2><button type="button" class="chip" data-close aria-label="Close summary">✕</button></header>
+    <dl>
+      <div><dt>Role</dt><dd>Software Development Engineer 2 at Kickdrum, Bengaluru</dd></div>
+      <div><dt>Experience</dt><dd>Full-time since July 2024, after a six-month internship</dd></div>
+      <div><dt>Strengths</dt><dd>Backend and full-stack development, serverless AWS and infrastructure as code, LLM and MCP integrations</dd></div>
+      <div><dt>Results</dt><dd>34% lower AWS spend, 85% less report overhead, 25% faster deployments</dd></div>
+      <div><dt>Certified</dt><dd>AWS Machine Learning Engineer (Associate), AWS AI Practitioner</dd></div>
+      <div><dt>Education</dt><dd>B.E. Computer Engineering, Thapar Institute, CGPA 8.60</dd></div>
+    </dl>
+    <div class="cta">
+      <a class="btn btn-small" href="assets/Kunal-Madan-Resume.pdf" download>Download resume</a>
+      <button type="button" class="btn btn-small btn-ghost" data-copy-summary>Copy summary</button>
+      <a class="btn btn-small btn-ghost" href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <p data-copy-status aria-live="polite"></p>
+  </dialog>
+
+  <dialog class="keys" aria-labelledby="keys-title">
+    <header><h2 id="keys-title">Keyboard shortcuts</h2><button type="button" class="chip" data-close aria-label="Close shortcuts">✕</button></header>
+    <ul>
+      <li><span>Show this list</span><kbd>?</kbd></li>
+      <li><span>Light or dark</span><kbd>T</kbd></li>
+      <li><span>Plain English or technical</span><kbd>L</kbd></li>
+      <li><span>30-second summary</span><kbd>S</kbd></li>
+      <li><span>Live page stats</span><kbd>H</kbd></li>
+      <li><span>Type in the terminal</span><kbd>/</kbd></li>
+      <li><span>Command menu</span><kbd>Ctrl / ⌘ K</kbd></li>
+    </ul>
+    <label><input type="checkbox" data-keys-enabled> Single-key shortcuts on</label>
+  </dialog>
 
   <dialog class="palette" aria-label="Command menu">
     <input type="text" placeholder="Jump to…" aria-label="Search commands" spellcheck="false" autocomplete="off" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="palette-list">

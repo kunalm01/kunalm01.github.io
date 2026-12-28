@@ -1,0 +1,56 @@
+/* Styles for fx.js. Everything here is inert until the script adds its classes. */
+
+/* magnetic buttons: "translate" stacks with the existing hover transform */
+.btn.fx-magnet { transition: transform .2s, box-shadow .2s, translate .25s cubic-bezier(.2, .7, .3, 1); }
+
+/* cursor glow, behind all content */
+.fx-glow {
+  position: fixed; left: 0; top: 0; z-index: -1;
+  width: 460px; height: 460px; margin: -230px 0 0 -230px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 14%, transparent), transparent);
+  opacity: 0; transition: opacity .4s;
+}
+.fx-glow.on { opacity: 1; }
+:root[data-theme="light"] .fx-glow.on { opacity: .6; }
+
+/* timeline fill */
+.fx-timeline .what::before { z-index: 1; transition: background-color .3s, box-shadow .3s; }
+.fx-timeline .what::after {
+  content: ""; position: absolute; left: -1.5px; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(var(--accent), var(--accent-2));
+  transform-origin: top; transform: scaleY(var(--fx-fill, 0));
+  pointer-events: none;
+}
+.fx-timeline li:first-child .what::after { top: 12px; }
+.fx-timeline li:last-child .what::after { bottom: 12px; }
+.fx-timeline .what.fx-reached::before { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+
+/* staggered tags */
+.fx-tags li { opacity: 0; translate: 0 10px; }
+.fx-tags.fx-tags-in li { opacity: 1; translate: 0 0; transition: opacity .45s ease, translate .45s cubic-bezier(.2, .7, .3, 1); }
+
+/* heading decode */
+.fx-decode { position: relative; display: inline-block; }
+.fx-decode-real { color: transparent; }
+.fx-decode-over {
+  position: absolute; left: 0; top: 0; width: 100%;
+  overflow: hidden; white-space: nowrap; color: var(--text);
+  pointer-events: none; -webkit-user-select: none; user-select: none;
+}
+
+@media (forced-colors: active) {
+  .fx-decode-over { display: none; }
+  .fx-decode-real { color: inherit; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-glow { display: none; }
+  .fx-tags li { opacity: 1; translate: none; }
+}
+
+@media print {
+  .fx-glow, .fx-decode-over, .fx-timeline .what::after { display: none; }
+  .fx-tags li { opacity: 1; translate: none; }
+  .fx-decode-real { color: inherit; }
+}

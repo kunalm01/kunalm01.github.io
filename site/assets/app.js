@@ -12,7 +12,10 @@
     window.dispatchEvent(new Event('themechange'));
   }
   window.portfolio = { toggleTheme };
-  $('[data-theme-toggle]').addEventListener('click', toggleTheme);
+  $('[data-theme-toggle]').addEventListener('click', () => {
+    if (document.startViewTransition && !reduced) document.startViewTransition(toggleTheme);
+    else toggleTheme();
+  });
   $('[data-year]').textContent = String(new Date().getFullYear());
 
   // Scroll progress
@@ -24,17 +27,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Reveal on scroll, and count up the stats the first time they show
-  function countUp(el) {
-    const target = Number(el.dataset.count);
-    const start = performance.now();
-    function step(now) {
-      const t = Math.max(0, Math.min(1, (now - start) / 1100));
-      el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))) + '%';
-      if (t < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
   const revealables = $$('.reveal');
   root.classList.add('reveal-ready');
   if ('IntersectionObserver' in window) {
@@ -42,8 +34,6 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('in');
-        const stat = entry.target.querySelector('[data-count]');
-        if (stat && !reduced) countUp(stat);
         io.unobserve(entry.target);
       });
     }, { threshold: 0.08 });
@@ -64,7 +54,7 @@
 
   // Typed headline
   const typed = $('[data-typed]');
-  const phrases = ['backend services', 'data pipelines', 'MCP integrations', 'AWS infrastructure', 'developer tools'];
+  const phrases = ['backend services', 'full-stack apps', 'serverless systems', 'AI features', 'developer tools'];
   if (!reduced) {
     let phrase = 0;
     let length = phrases[0].length;
@@ -74,10 +64,12 @@
       length += deleting ? -1 : 1;
       typed.textContent = text.slice(0, length);
       let wait = deleting ? 35 : 70;
-      if (!deleting && length === text.length) { deleting = true; wait = 1900; }
+      if (!deleting && length === text.length) {
+        // Stop after one full cycle so nothing keeps moving next to the text being read
+        if (phrase === 0) return;
+        deleting = true; wait = 1900;
+      }
       else if (deleting && length === 0) { deleting = false; phrase = (phrase + 1) % phrases.length; wait = 250; }
-      // Stop after one full cycle so nothing keeps moving next to the text being read
-      if (!deleting && phrase === 0 && length === text.length) return;
       setTimeout(tick, wait);
     };
     setTimeout(tick, 1900);
@@ -114,13 +106,18 @@
   };
   const open = (url) => () => { window.open(url, '_blank', 'noopener'); };
   const commands = [
+    ['30-second summary', () => window.portfolio.openSummary()],
+    ['Explain in plain English', () => window.portfolio.setLens('plain')],
+    ['Explain technically', () => window.portfolio.setLens('tech')],
+    ['Under the hood (live page stats)', () => window.portfolio.toggleHud()],
+    ['Go to architecture', go('lab')],
     ['Go to experience', go('work')],
     ['Go to projects', go('projects')],
     ['Go to skills and certifications', go('skills')],
     ['Go to about', go('about')],
     ['Go to contact', go('contact')],
     ['Download resume', () => $('a[download]').click()],
-    ['Switch theme', toggleTheme],
+    ['Switch light / dark', () => $('[data-theme-toggle]').click()],
     ['Open LinkedIn', open('https://www.linkedin.com/in/kunal-madan-a0643a1ba/')],
     ['Open GitHub', open('https://github.com/kunalm01')],
     ['Open ballast', open('https://github.com/kunalm01/ballast')],

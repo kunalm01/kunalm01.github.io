@@ -28,10 +28,14 @@
       'contact      how to reach me',
       'resume       download my resume',
       'open <name>  ' + Object.keys(links).filter((k) => k !== 'resume').join(', '),
+      'summary      the 30-second version',
+      'arch         jump to the architecture diagrams',
+      'plain | tech change how things are explained',
+      'hud          live stats about this page',
       'theme        switch light or dark',
       'clear        clear the screen',
     ],
-    whoami: () => ['Kunal Madan, software engineer. Backend, cloud, AI systems.'],
+    whoami: () => ['Kunal Madan, software engineer. Backend, cloud, full-stack, AI.'],
     about: () => [
       'Computer Engineering, Thapar Institute (2020 to 2024).',
       'SDE 2 at Kickdrum in Bengaluru.',
@@ -49,7 +53,6 @@
       'shushot         redact screenshots',
       'overlap         meeting time finder',
       'cloud-janitor   find idle AWS resources',
-      'market scanner  NSE setups (private)',
       'Try: open shushot',
     ],
     skills: () => [
@@ -61,7 +64,7 @@
     certs: () => [
       'AWS Machine Learning Engineer, Associate (Jan 2026 to Jan 2029)',
       'AWS AI Practitioner (May 2025 to May 2028)',
-      'Claude Certified Architect, Foundations (May to Nov 2026)',
+      'Claude Certified Architect, Foundations (May to Nov 2026, expired)',
     ],
     contact: () => ['LinkedIn: open linkedin', 'GitHub:   open github'],
     resume: () => { document.querySelector('a[download]').click(); return ['Downloading resume…']; },
@@ -72,6 +75,11 @@
       window.open(links[name], '_blank', 'noopener');
       return ['Opening ' + name + '…'];
     },
+    summary: () => { window.portfolio.openSummary(); return ['Opening summary…']; },
+    arch: () => { document.getElementById('lab').scrollIntoView(); return ['Jumping to the architecture diagrams…']; },
+    plain: () => { window.portfolio.setLens('plain'); return ['Now explaining in plain English.']; },
+    tech: () => { window.portfolio.setLens('tech'); return ['Now explaining technically.']; },
+    hud: () => { window.portfolio.toggleHud(); return ['Toggling live page stats…']; },
     sudo: () => ['Nice try. You already have read access.'],
   };
 
