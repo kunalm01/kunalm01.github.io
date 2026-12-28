@@ -128,15 +128,15 @@
             <h3><i aria-hidden="true">✦</i> How a feature I built works</h3>
             <button type="button" class="chip js-only" data-agent-replay>Play again</button>
           </div>
-          <p class="agent-intro">You ask a question in everyday English. AI turns it into a database search and brings back the answer.</p>
+          <p class="agent-intro">Type a question in everyday English. AI rewrites it so a database can understand, and you get the answer back.</p>
           <ol class="agent-steps">
             <li class="ask"><b>1. You ask</b><span>“Who has not used their AI licence in 30 days?”</span></li>
-            <li><b>2. AI writes</b><span><span class="lens-tech">A database query for that question: <code>SELECT name FROM users WHERE last_used &lt; now() - interval &#39;30 days&#39;</code></span><span class="lens-plain">The same question in the language a database understands.</span></span></li>
+            <li><b>2. AI writes</b><span><span class="lens-tech">The same question, rewritten in SQL, the language databases read: <code>SELECT name FROM users<br>WHERE last_used IS NULL<br>OR last_used &lt; now() - interval &#39;30 days&#39;</code></span><span class="lens-plain">The same question in the language a database understands.</span></span></li>
             <li><b>3. Safety check</b><span><span class="lens-tech">Only read-only queries get through, so nothing can be changed or deleted.</span><span class="lens-plain">It may only look. Nothing can be changed or deleted.</span></span></li>
             <li><b>4. Search</b><span><span class="lens-tech">Runs on that organisation's own data only.</span><span class="lens-plain">Looks only at your organisation's records.</span></span></li>
-            <li class="answer"><b>5. Answer</b><span>The list of those people, so their licences can be moved or removed.</span></li>
+            <li class="answer"><b>5. Answer</b><span>3 people: Sam, Priya and Alex. Their licences can be moved or removed.</span></li>
           </ol>
-          <p class="agent-note"><span class="lens-tech">Natural language to SQL, simplified. The question and query are made up.</span><span class="lens-plain">A simplified picture. The question is made up.</span></p>
+          <p class="agent-note"><span class="lens-tech">Natural language to SQL, simplified. The question, query and names are made up.</span><span class="lens-plain">A simplified picture. The question and names are made up.</span></p>
         </div>
 
         <div class="ai-tools">
