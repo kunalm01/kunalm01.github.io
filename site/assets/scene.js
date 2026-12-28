@@ -156,7 +156,7 @@
     cells = [];
     for (let c = 0; c < count; c++) {
       cells.push(Array.from({ length: rows }, glyph));
-      columns.push(Array.from({ length: Math.floor(2.1 - 2 * side(c) + random()) }, () => drop(true)));
+      columns.push(Array.from({ length: Math.floor(0.9 * (2.1 - 2 * side(c)) + random()) }, () => drop(true)));
     }
   }
   function moveRain(ms) {
