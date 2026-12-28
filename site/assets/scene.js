@@ -112,7 +112,8 @@
   const ROW = 19;
   const TORCH = 160;
   const glyph = () => Math.floor(random() * GLYPHS.length);
-  const code = Array.from({ length: COUNT }, glyph); // characters worn by network nodes
+  const symbol = () => 10 + Math.floor(random() * (GLYPHS.length - 10)); // past the ten digits
+  const code = Array.from({ length: COUNT }, symbol); // characters worn by network nodes
   const isCode = (i) => i < SHELL && i % 3 === 0;
   let columns = [];
   let cells = [];
@@ -186,7 +187,7 @@
       const d = lines && lines.find((line) => Math.abs(line.head * ROW - sy[i]) <= ROW * 0.6);
       if (!d) continue;
       heat[i] = Math.max(heat[i], 0.55 * d.weight);
-      if (isCode(i) && random() < 0.2) code[i] = glyph();
+      if (isCode(i) && random() < 0.2) code[i] = symbol();
     }
   }
 
