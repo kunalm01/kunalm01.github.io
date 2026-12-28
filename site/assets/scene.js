@@ -128,8 +128,8 @@
   const board = document.createElement('canvas');
   const lit = document.createElement('canvas'); // the same copper, bright, shown near the mouse
   const spot = document.createElement('canvas');
-  const SPOT = 150;
-  const pointer = { x: 0, y: 0, active: false };
+  const SPOT = 190;
+  const pointer = { x: 0, y: 0, active: false, travel: 0 };
   let traces = [];
   let pulses = [];
   let flashes = [];
@@ -282,7 +282,7 @@
 
   function paintBoard() {
     paintCopper(board, colour.light ? 0.24 : 0.17, colour.light ? 0.48 : 0.4);
-    paintCopper(lit, colour.light ? 0.8 : 0.75, 0.95);
+    paintCopper(lit, 0.9, 1);
   }
 
   function drawSpot() {
@@ -328,9 +328,10 @@
     return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
   }
 
-  // Start signals on the traces nearest to a click or tap
-  function ping(x, y) {
-    const near = traces.map((trace) => {
+  // Signals that start on the traces nearest to a point: a few as the mouse moves,
+  // a burst on a click or tap
+  function send(x, y, count, reach) {
+    traces.map((trace) => {
       let best = { gap: Infinity, d: 0, trace };
       for (let i = 1; i < trace.points.length; i++) {
         const a = trace.points[i - 1];
@@ -341,17 +342,15 @@
         if (gap < best.gap) best = { gap, d: trace.lengths[i - 1] + span * f, trace };
       }
       return best;
-    }).sort((a, b) => a.gap - b.gap).slice(0, 4);
-    near.forEach((hit) => {
-      if (pulses.filter((p) => p.once).length >= 12) return;
+    }).filter((hit) => hit.gap < reach).sort((a, b) => a.gap - b.gap).slice(0, count).forEach((hit) => {
+      if (pulses.filter((p) => p.once).length >= 24) return;
       const back = random() < 0.5;
       pulses.push({
-        trace: hit.trace, back, once: true, len: 60, speed: 190, wait: 0, hit: false,
+        trace: hit.trace, back, once: true, len: 60, speed: 210, wait: 0, hit: false,
         d: back ? hit.trace.length - hit.d : hit.d,
         tone: random() < 0.5 ? 'accent2' : 'accent',
       });
     });
-    flashes.push({ at: [x, y], age: 0 });
   }
 
   function step(dt) {
@@ -506,16 +505,26 @@
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch' || reduced) return;
     const box = canvas.getBoundingClientRect();
-    pointer.x = e.clientX - box.left;
-    pointer.y = e.clientY - box.top;
-    pointer.active = pointer.y < box.height;
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    if (pointer.active) pointer.travel += Math.hypot(x - pointer.x, y - pointer.y);
+    pointer.x = x;
+    pointer.y = y;
+    pointer.active = y < box.height;
+    if (pointer.travel > 42) {
+      pointer.travel = 0;
+      if (pointer.active) send(x, y, 2, 130);
+    }
   });
   root.addEventListener('pointerleave', () => { pointer.active = false; });
   window.addEventListener('blur', () => { pointer.active = false; });
   hero.addEventListener('click', (e) => {
     if (reduced || e.target.closest('a, button, input, .terminal')) return;
     const box = canvas.getBoundingClientRect();
-    ping(e.clientX - box.left, e.clientY - box.top);
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    send(x, y, 7, Infinity);
+    flashes.push({ at: [x, y], age: 0 });
   });
 
   readColours();
