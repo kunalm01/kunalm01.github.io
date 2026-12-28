@@ -30,7 +30,11 @@
   /* 30-second summary */
   const summary = $('.summary');
   function openSummary() {
-    if (summary && typeof summary.showModal === 'function' && !summary.open) summary.showModal();
+    if (summary && typeof summary.showModal === 'function' && !summary.open) {
+      $('[data-copy-status]', summary).textContent = '';
+      summary.showModal();
+      summary.scrollTop = 0;
+    }
   }
   window.portfolio.openSummary = openSummary;
   $$('[data-open-summary]').forEach((b) => b.addEventListener('click', openSummary));
@@ -44,7 +48,7 @@
     copy.addEventListener('click', () => {
       const rows = $$('dl > div', summary).map((row) => $('dt', row).textContent + ': ' + $('dd', row).textContent);
       const text = ['Kunal Madan'].concat(rows, 'https://kunalm01.github.io/').join('\n');
-      const done = (message) => { status.textContent = message; };
+      const done = (message) => { status.textContent = message; status.scrollIntoView({ block: 'nearest' }); };
       if (!navigator.clipboard) { done('Copy is not available in this browser.'); return; }
       navigator.clipboard.writeText(text).then(
         () => done('Copied. Paste it into an email or chat.'),
@@ -55,15 +59,18 @@
 
   /* Skill explorer: every line below comes from the resume or the project code */
   const work = {
-    platform: ['Kickdrum', 'Multi-tenant AI usage and cost analytics platform'],
-    mcp: ['Kickdrum', 'MCP service giving secure access to AI telemetry over OAuth 2.0'],
+    platform: ['Kickdrum', 'Led the multi-tenant conversion of an AI usage and cost platform'],
+    ai: ['Kickdrum', 'LLM invoice parsing and natural language to read-only SQL'],
+    mcp: ['Kickdrum', 'Hardened per-tenant MCP services used by AI agents'],
     engine: ['Kickdrum', 'Cloud cost engine, from a Node.js core to a pipeline over AWS usage data'],
     infra: ['Kickdrum', 'AWS CDK infrastructure: isolated compute and PostgreSQL with CI/CD'],
     migrate: ['Kickdrum', 'AWS CDK v1 to v2 migration, 25% faster deployments'],
     spend: ['Kickdrum', '34% AWS spend reduction through RDS and EKS tuning'],
     events: ['Kickdrum', 'Event-driven anomaly detection with EventBridge and Step Functions'],
     reports: ['Kickdrum', 'Python and Claude CLI report workflow, 85% less overhead'],
-    ui: ['Kickdrum', 'React analytics dashboards, 20% faster page loads'],
+    ui: ['Kickdrum', 'React and Next.js analytics dashboards, 20% faster page loads'],
+    savings: ['Kickdrum', 'TypeScript analysers that price cloud savings'],
+    sync: ['Project', 'Sync and async API in FastAPI, with a queue and retries'],
     intern: ['Internship', '16-week full-stack programme'],
     devops: ['Internship', 'DevOps elective: Terraform, Docker, EKS and Jenkins'],
     booknest: ['Internship', 'BookNest, a multi-tenant hotel booking engine on Azure'],
@@ -76,7 +83,7 @@
   };
   const evidence = {
     Python: ['infra', 'reports', 'ballast', 'janitor'],
-    TypeScript: ['intern'],
+    TypeScript: ['savings', 'intern'],
     JavaScript: ['ui', 'shushot', 'overlap', 'site'],
     Java: ['booknest', 'intern'],
     SQL: ['booknest'],
@@ -91,20 +98,21 @@
     'Node.js': ['engine', 'intern'],
     'Spring Boot': ['booknest', 'intern'],
     'REST APIs': ['booknest'],
-    'OAuth 2.0': ['mcp'],
     PostgreSQL: ['infra'],
     'Schema design': ['booknest'],
     'Query optimisation': ['booknest'],
     React: ['ui', 'booknest'],
+    'Next.js': ['ui'],
+    FastAPI: ['sync'],
     Redux: ['booknest'],
     HTML: ['site', 'overlap', 'shushot'],
     CSS: ['site', 'overlap', 'shushot'],
-    'LLM integrations': ['platform'],
+    'LLM integrations': ['ai'],
     MCP: ['mcp'],
+    'GenAI applications': ['ai'],
     'Prompt engineering': ['reports'],
-    'Claude Code': ['reports'],
+    'Claude Code': ['reports', 'site'],
     Cursor: ['ui'],
-    'GitHub Copilot': ['infra'],
   };
 
   const grid = $('.skills');
@@ -137,7 +145,13 @@
     const button = make('button', '', name);
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => show(name, button));
+    button.addEventListener('click', () => {
+      show(name, button);
+      // once the panel has finished growing
+      setTimeout(() => {
+        if (panel.getBoundingClientRect().top > window.innerHeight - 140) panel.scrollIntoView({ block: 'nearest' });
+      }, 380);
+    });
     li.textContent = '';
     li.appendChild(button);
     buttons.push(button);

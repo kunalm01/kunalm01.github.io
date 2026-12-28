@@ -29,11 +29,15 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+/* Scrollbars are hidden; wheel, touch and keys still scroll, and the top bar shows progress */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+html:has(dialog[open]) { overflow: hidden; }
 body {
   background: var(--bg);
   color: var(--text);
   font: 16px/1.65 var(--sans);
-  overflow-x: hidden;
+  overflow-x: clip; /* unlike hidden, never makes body a scroll box, so the header stays stuck */
   -webkit-font-smoothing: antialiased;
 }
 body::before {
@@ -268,6 +272,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--m
 @media (pointer: coarse) {
   .logo, .socials a, .card .links a { display: inline-block; padding-block: 7px; }
   .certs a, .facts a, footer a { padding-block: 7px; }
+  .what ul li a { display: inline-block; padding-block: 6px; }
 }
 
 /* the opening lines wrap on a phone, so give them room */
@@ -280,3 +285,17 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--m
 body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 input, textarea { -webkit-user-select: text; user-select: text; }
 a, img, svg, canvas { -webkit-user-drag: none; }
+
+/* What a project does, and the longer card for BookNest */
+.does { display: grid; gap: 6px; }
+.does li { position: relative; padding-left: 16px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.does li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+html[data-lens="plain"] .does.lens-tech { display: none; }
+.feature { scroll-margin-top: 90px; margin-bottom: 18px; padding: 26px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 16px; background: var(--panel); }
+.feature-head h3 { font-size: 26px; letter-spacing: -.01em; }
+.feature-head p { color: var(--muted); margin-bottom: 20px; }
+.feature-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 20px; }
+.feature h4 { font: 600 13px var(--mono); color: var(--accent); margin-bottom: 10px; }
+.feature .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 860px) { .feature-groups { grid-template-columns: minmax(0, 1fr); } .feature { padding: 20px; } }
+.evidence { scroll-margin-bottom: 52px; }

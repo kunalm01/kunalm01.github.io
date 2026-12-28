@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="assets/fx.css">
   <link rel="stylesheet" href="assets/hud.css">
   <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/ai.css">
   <script src="assets/theme.js"></script>
   <script src="assets/app.js" defer></script>
   <script src="assets/scene.js" defer></script>
@@ -33,6 +34,7 @@
   <script src="assets/fx.js" defer></script>
   <script src="assets/hud.js" defer></script>
   <script src="assets/motion.js" defer></script>
+  <script src="assets/ai.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,6 +43,7 @@
   <header class="nav">
     <a class="logo" href="#top" aria-label="Kunal Madan, back to top"><span aria-hidden="true">&gt;_</span> kunal.madan</a>
     <nav aria-label="Sections">
+      <a href="#ai">AI</a>
       <a href="#work">Work</a>
       <a href="#lab">Architecture</a>
       <a href="#projects">Projects</a>
@@ -104,6 +107,7 @@
           </form>
           <div class="term-quick js-only">
             <button type="button" data-cmd="help">help</button>
+            <button type="button" data-cmd="ai">ai</button>
             <button type="button" data-cmd="experience">experience</button>
             <button type="button" data-cmd="projects">projects</button>
             <button type="button" data-cmd="skills">skills</button>
@@ -114,8 +118,56 @@
       </div>
     </section>
 
+    <section id="ai" class="block wrap">
+      <h2 class="reveal"><span class="num">01</span> AI engineering</h2>
+      <p class="section-note reveal"><span class="lens-tech">I build LLM features and the plumbing behind them, and I use AI coding tools to ship faster.</span><span class="lens-plain">I build things with AI, and I use AI to build things faster.</span></p>
+
+      <div class="ai-grid">
+        <div class="agent reveal" data-agent>
+          <div class="agent-bar">
+            <span><i aria-hidden="true">✦</i> ask in plain English · language to SQL</span>
+            <button type="button" class="chip js-only" data-agent-replay>Replay</button>
+          </div>
+          <ol class="agent-steps">
+            <li class="ask"><b>You</b><span>Who has not used their AI licence in 30 days?</span></li>
+            <li><b>LLM</b><span><span class="lens-tech">Turns the question into a SQL query.</span><span class="lens-plain">Works out what to look up.</span></span></li>
+            <li><b>Guardrail</b><span><span class="lens-tech">Lets only read-only queries through.</span><span class="lens-plain">Makes sure nothing can be changed.</span></span></li>
+            <li><b>Database</b><span><span class="lens-tech">Runs it on the organisation's own data.</span><span class="lens-plain">Looks up the records.</span></span></li>
+            <li class="answer"><b>Answer</b><span>A list of people, ready to act on.</span></li>
+          </ol>
+          <p class="agent-note">How a feature I built works. An illustration with no real data.</p>
+        </div>
+
+        <div class="ai-tools">
+          <article class="tool reveal" data-tilt>
+            <p class="tool-cmd" aria-hidden="true">$ claude</p>
+            <h3>Claude Code</h3>
+            <p><span class="lens-tech">A Python and Claude CLI workflow of mine cut report overhead by 85%. This website was also built with Claude Code, to my direction.</span><span class="lens-plain">I used it to automate reporting, with 85% less effort. It also built this website, to my direction.</span></p>
+          </article>
+          <article class="tool reveal" data-tilt>
+            <p class="tool-cmd" aria-hidden="true">⌘ K</p>
+            <h3>Cursor</h3>
+            <p><span class="lens-tech">At work I use it alongside Claude Code, in a setup with custom agents, skills and hooks.</span><span class="lens-plain">A code editor with AI built in. I use it at work, set up to help with our own tasks.</span></p>
+          </article>
+        </div>
+      </div>
+
+      <div class="ai-bench reveal">
+        <h3>Tools and models I have used</h3>
+        <ul class="ai-marks"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Gemini</li><li>Cursor</li></ul>
+      </div>
+
+      <ul class="ai-stats">
+        <li class="reveal"><b><span data-count="85">85</span>%</b><span>less report overhead with a Python and Claude CLI workflow</span></li>
+        <li class="reveal"><b>Language → SQL</b><span>plain-English questions answered with read-only queries</span></li>
+        <li class="reveal"><b>Invoice AI</b><span>LLM parsing with rule checks and human review</span></li>
+        <li class="reveal"><b>2 × AWS</b><span>certified: ML Engineer Associate and AI Practitioner</span></li>
+      </ul>
+      <ul class="tags ai-tags"><li>LLM integrations</li><li>MCP</li><li>GenAI applications</li><li>Prompt engineering</li><li>AI telemetry</li><li>Anthropic SDK</li><li>OpenAI SDK</li><li>MCP SDK</li><li>LangChain</li><li>Amazon Bedrock</li><li>Token accounting</li><li>Agent skills and hooks</li></ul>
+    </section>
+
     <section id="work" class="block wrap">
-      <h2 class="reveal"><span class="num">01</span> Experience</h2>
+      <h2 class="reveal"><span class="num">02</span> Experience</h2>
       <ol class="timeline">
         <li class="reveal">
           <div class="when">Jul 2024 – Present</div>
@@ -123,13 +175,15 @@
             <h3>Software Development Engineer (SDE 1 → SDE 2)</h3>
             <p class="org">Kickdrum · Bengaluru</p>
             <ul>
-              <li><b>AI usage analytics.</b> <span class="lens-tech">Architected a multi-tenant platform that unifies LLM usage and spend across AI providers.</span><span class="lens-plain">Designed a system that shows what an organisation spends across AI services.</span></li>
-              <li><b>Agent access.</b> <span class="lens-tech">Built an MCP service with OAuth 2.0 so AI agents can query that data securely.</span><span class="lens-plain">Built a secure way for AI assistants to ask about that data.</span></li>
-              <li><b>Cloud cost.</b> <span class="lens-tech">Led a cost engine from a Node.js core to a pipeline over AWS Cost and Usage Reports. RDS and EKS tuning cut spend by 34%.</span><span class="lens-plain">Grew a cloud-bill analyser to handle more data, and lowered a cloud bill by 34%.</span></li>
-              <li><b>Alerting.</b> <span class="lens-tech">Built anomaly detection and alerts with EventBridge and Step Functions.</span><span class="lens-plain">Set up automatic alerts for unusual activity.</span></li>
+              <li><b>Multi-tenancy.</b> <span class="lens-tech">Led the move from single-tenant to multi-tenant: a PostgreSQL schema per tenant, isolation fixes and migrations across the fleet.</span><span class="lens-plain">Let many organisations share one product without seeing each other's data.</span></li>
+              <li><b>AI features.</b> <span class="lens-tech">Built LLM parsing of invoices into line items with rule checks and human review, and natural language to SQL with read-only guardrails.</span><span class="lens-plain">AI reads the bills and answers plain-English questions. Doubtful results wait for a person.</span></li>
+              <li><b>Spend advice.</b> <span class="lens-tech">Built licence upgrade, downgrade and removal recommendations, and a forecast of when prepaid credits run out.</span><span class="lens-plain">Shows which AI licences to change and when the money runs out.</span></li>
+              <li><b>Safety.</b> <span class="lens-tech">Added dry runs, approval holds and removal limits to data imports, invitation sign-up, and a resumable setup for new client environments.</span><span class="lens-plain">Made risky changes checkable first, and adding a customer repeatable.</span></li>
+              <li><b>Cloud cost.</b> <span class="lens-tech">Wrote analysers that price savings across RDS, EKS, EBS, S3 and load balancers, and co-built a serverless pipeline over AWS Cost and Usage Reports. Tuning cut spend by 34%.</span><span class="lens-plain">Code that finds where a cloud bill can shrink. It lowered one by 34%.</span></li>
+              <li><b>Infrastructure.</b> <span class="lens-tech">AWS CDK (Python), Lambda, API Gateway and GitHub Actions; hardened per-tenant MCP services for AI agents. The CDK v2 move made deployments 25% faster.</span><span class="lens-plain">Set up and ran the cloud side, including the doorway AI assistants use.</span></li>
+              <li><b>Frontend.</b> <span class="lens-tech">React and Next.js spend dashboards with comparisons and projections: 20% faster page loads, 25% less render time.</span><span class="lens-plain">Charts showing where money goes and where it is heading, and faster to load.</span></li>
               <li><b>Reporting.</b> <span class="lens-tech">A Python and Claude CLI workflow cut report overhead by 85%.</span><span class="lens-plain">Automated reporting, with 85% less effort.</span></li>
-              <li><b>Infrastructure.</b> <span class="lens-tech">AWS CDK (Python), VPC-isolated compute, PostgreSQL and CI/CD. Moving CDK v1 to v2 made deployments 25% faster.</span><span class="lens-plain">Set up servers and databases as code, and made rollouts 25% quicker.</span></li>
-              <li><b>Frontend.</b> <span class="lens-tech">React analytics dashboards: 20% faster page loads, 25% less render time.</span><span class="lens-plain">Made reporting screens load and respond faster.</span></li>
+              <li><b>Also.</b> <span class="lens-tech">AWS SDK v2 migration and log shipping on a large Java platform; infinite scrolling, spreadsheet upload and error handling in React.</span><span class="lens-plain">Upgraded older software and smoothed out large data screens.</span></li>
             </ul>
           </div>
         </li>
@@ -139,8 +193,8 @@
             <h3>SDE Intern</h3>
             <p class="org">Kickdrum · Bengaluru</p>
             <ul>
-              <li><span class="lens-tech">16-week full-stack programme: React, Java Spring Boot, Node.js and Azure.</span><span class="lens-plain">16 weeks of hands-on training in web, servers and cloud.</span></li>
-              <li><span class="lens-tech">Built <b>BookNest</b>, a multi-tenant hotel booking engine designed for 1,000+ concurrent users.</span><span class="lens-plain">Built <b>BookNest</b>, a hotel booking site designed for over 1,000 people at once.</span></li>
+              <li><span class="lens-tech">16-week full-stack programme (React, Java Spring Boot, Node.js, Azure) with a DevOps elective.</span><span class="lens-plain">16 weeks of hands-on training in web, servers and cloud.</span></li>
+              <li><span class="lens-tech">Built <b>BookNest</b>, a multi-tenant hotel booking engine, from room search to checkout and reviews. <a href="#booknest">See what it does →</a></span><span class="lens-plain">Built <b>BookNest</b>, a hotel booking website, from finding a room to reviewing the stay. <a href="#booknest">See what it does →</a></span></li>
             </ul>
           </div>
         </li>
@@ -155,13 +209,50 @@
     </section>
 
     <section id="lab" class="block wrap">
-      <h2 class="reveal"><span class="num">02</span> Architecture</h2>
+      <h2 class="reveal"><span class="num">03</span> Architecture</h2>
       <div data-arch></div>
       <noscript><p class="muted">The interactive architecture diagrams need JavaScript.</p></noscript>
     </section>
 
     <section id="projects" class="block wrap">
-      <h2 class="reveal"><span class="num">03</span> Projects</h2>
+      <h2 class="reveal"><span class="num">04</span> Projects</h2>
+      <article class="feature reveal" id="booknest">
+        <div class="feature-head">
+          <h3>BookNest</h3>
+          <p><span class="lens-tech">A multi-tenant hotel booking engine I built during my internship: one system, with each hotel brand set up its own way.</span><span class="lens-plain">A hotel booking website I built during my internship, which many hotel brands can use in their own style.</span></p>
+        </div>
+        <div class="feature-groups">
+          <div>
+            <h4>Finding a room</h4>
+            <ul class="does">
+              <li><span class="lens-tech">Search with price, bed and capacity filters, sorting and paging; rates and availability fetched in parallel</span><span class="lens-plain">Search and filter to find a free room quickly</span></li>
+              <li><span class="lens-tech">Nightly-price calendar, promotion rules and promo codes</span><span class="lens-plain">See the price of each night and use discount codes</span></li>
+              <li><span class="lens-tech">360° room views and side-by-side comparison</span><span class="lens-plain">Look around a room and compare before choosing</span></li>
+              <li><span class="lens-tech">Multiple currencies, English and Spanish</span><span class="lens-plain">Works in your money and language</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Booking and after</h4>
+            <ul class="does">
+              <li><span class="lens-tech">Checkout with a tax, VAT and due-now breakdown</span><span class="lens-plain">A clear bill before you book</span></li>
+              <li><span class="lens-tech">A database lock against simultaneous bookings of the same room and dates</span><span class="lens-plain">Two people booking at once do not get the same room</span></li>
+              <li><span class="lens-tech">My Bookings, with cancellation confirmed by an emailed one-time code</span><span class="lens-plain">Cancel safely with a code sent to your email</span></li>
+              <li><span class="lens-tech">Reviews and star ratings, confirmation emails, loyalty tiers</span><span class="lens-plain">Rate your stay; returning guests get better offers</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Under it</h4>
+            <ul class="does">
+              <li><span class="lens-tech">REST API in Spring Boot 3 and Java 17, PostgreSQL, hotel inventory over GraphQL</span><span class="lens-plain">A server and database behind the pages</span></li>
+              <li><span class="lens-tech">Per-tenant branding, languages, currencies and booking limits</span><span class="lens-plain">Each hotel brand gets its own look and rules</span></li>
+              <li><span class="lens-tech">Azure AD B2C sign-in, help chatbot, Sentry and Analytics</span><span class="lens-plain">Sign-in, a help chat and error tracking</span></li>
+              <li><span class="lens-tech">GitHub Actions to Azure with Key Vault; Cypress tests</span><span class="lens-plain">Released automatically and tested</span></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="tags"><li>React 18</li><li>TypeScript</li><li>Redux Toolkit</li><li>MUI</li><li>Spring Boot</li><li>Java 17</li><li>PostgreSQL</li><li>Azure</li></ul>
+      </article>
+
       <div class="cards">
         <article class="card reveal" data-tilt>
           <div class="card-top">
@@ -169,6 +260,7 @@
             <h3>Ballast</h3>
           </div>
           <p><span class="lens-tech">Finds wasted space and risks in Docker images, and shows the line to fix.</span><span class="lens-plain">Makes bloated software packages smaller.</span></p>
+          <ul class="does lens-tech"><li>Replays image layers to find deleted-but-shipped files, caches, duplicates and secrets</li><li>Rewrites Dockerfiles, multi-stage for Python, Node and Go</li><li>Web UI, SARIF and a GitHub Action that comments on pull requests</li></ul>
           <ul class="tags"><li>Python</li><li>Docker</li><li>GitHub Actions</li></ul>
           <p class="links"><a href="https://kunalm01.github.io/ballast/" target="_blank" rel="noopener noreferrer">Sample report ↗</a><a href="https://github.com/kunalm01/ballast" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
         </article>
@@ -179,6 +271,7 @@
             <h3>Shushot</h3>
           </div>
           <p><span class="lens-tech">Redacts phone numbers, IDs, keys and faces in screenshots, right in your browser.</span><span class="lens-plain">Hides private details in screenshots. Nothing is uploaded.</span></p>
+          <ul class="does lens-tech"><li>OCR in English and Hindi, plus face and QR detection</li><li>Check-digit validation for Aadhaar, GSTIN and card numbers</li><li>Works offline and strips metadata</li></ul>
           <ul class="tags"><li>JavaScript</li><li>Tesseract.js</li><li>MediaPipe</li><li>Playwright</li></ul>
           <p class="links"><a href="https://kunalm01.github.io/shushot/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/kunalm01/shushot" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
         </article>
@@ -189,6 +282,7 @@
             <h3>Overlap</h3>
           </div>
           <p><span class="lens-tech">Shows the best meeting window across time zones, shared as one link.</span><span class="lens-plain">Finds a meeting time that works across countries.</span></p>
+          <ul class="does lens-tech"><li>Handles daylight saving, odd offsets and imported calendars</li><li>The whole team lives in the link; no backend</li><li>No runtime dependencies</li></ul>
           <ul class="tags"><li>JavaScript</li><li>node:test</li><li>GitHub Pages</li></ul>
           <p class="links"><a href="https://kunalm01.github.io/overlap/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/kunalm01/overlap" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
         </article>
@@ -199,6 +293,7 @@
             <h3>Cloud Janitor</h3>
           </div>
           <p><span class="lens-tech">Read-only AWS scanner that puts a price on idle resources.</span><span class="lens-plain">Finds forgotten cloud resources that still cost money.</span></p>
+          <ul class="does lens-tech"><li>12 priced waste checks, run across regions in parallel</li><li>Read-only, enforced by an allowlist of AWS calls</li><li>The allowlist is tested against its IAM policy</li></ul>
           <ul class="tags"><li>Python</li><li>boto3</li><li>AWS</li></ul>
           <p class="links"><a href="https://github.com/kunalm01/cloud-janitor" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
         </article>
@@ -208,7 +303,8 @@
         <h3>More on GitHub</h3>
         <ul>
           <li><a href="https://github.com/kunalm01/eng2hin-voice-translator" target="_blank" rel="noopener noreferrer">Voice translator ↗</a><span>Live English speech to Hindi</span></li>
-          <li><a href="https://github.com/kunalm01/Vehicle-Classification" target="_blank" rel="noopener noreferrer">Vehicle classification ↗</a><span>InceptionV3, six vehicle classes</span></li>
+          <li><a href="https://github.com/kunalm01/Vehicle-Classification" target="_blank" rel="noopener noreferrer">Vehicle classification ↗</a><span>Six models compared; MobileNetV2 best at 95.4%</span></li>
+          <li><a href="https://github.com/kunalm01/sync-async-api" target="_blank" rel="noopener noreferrer">Sync and async API ↗</a><span>FastAPI queue, retries and signed callbacks</span></li>
           <li><b>Movie recommender</b><span>Content-based recommendations</span></li>
           <li><a href="https://github.com/kunalm01/Car-Price-Prediction" target="_blank" rel="noopener noreferrer">Car price prediction ↗</a><span>Used-car price regression</span></li>
           <li><a href="https://github.com/kunalm01/Calories-Burnt-Calculator" target="_blank" rel="noopener noreferrer">Calories burnt calculator ↗</a><span>Regression with a Streamlit app</span></li>
@@ -218,7 +314,7 @@
     </section>
 
     <section id="skills" class="block wrap">
-      <h2 class="reveal"><span class="num">04</span> Skills</h2>
+      <h2 class="reveal"><span class="num">05</span> Skills</h2>
       <p class="section-note reveal js-only">Pick a skill to see where I've used it.</p>
       <div class="skills">
         <div class="skill reveal"><h3>Languages</h3><ul class="tags"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>SQL</li><li>C++</li></ul></div>
@@ -226,7 +322,7 @@
         <div class="skill reveal"><h3>Backend</h3><ul class="tags"><li>Node.js</li><li>Express.js</li><li>FastAPI</li><li>Spring Boot</li><li>REST APIs</li><li>OAuth 2.0</li></ul></div>
         <div class="skill reveal"><h3>Data</h3><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>Schema design</li><li>Query optimisation</li></ul></div>
         <div class="skill reveal"><h3>Frontend</h3><ul class="tags"><li>React</li><li>Next.js</li><li>Redux</li><li>HTML</li><li>CSS</li><li>MUI</li></ul></div>
-        <div class="skill reveal"><h3>AI</h3><ul class="tags"><li>LLM integrations</li><li>MCP</li><li>GenAI applications</li><li>Prompt engineering</li><li>Claude Code</li><li>Cursor</li><li>GitHub Copilot</li></ul></div>
+        <div class="skill reveal"><h3>AI</h3><ul class="tags"><li>LLM integrations</li><li>MCP</li><li>GenAI applications</li><li>Prompt engineering</li><li>Claude Code</li><li>Cursor</li><li>ChatGPT</li><li>Gemini</li></ul></div>
       </div>
       <div class="evidence reveal" aria-live="polite"></div>
 
@@ -239,7 +335,7 @@
     </section>
 
     <section id="about" class="block wrap about">
-      <h2 class="reveal"><span class="num">05</span> About</h2>
+      <h2 class="reveal"><span class="num">06</span> About</h2>
       <div class="about-grid">
         <img class="portrait reveal" src="assets/portrait.jpg" width="640" height="640" alt="Portrait of Kunal Madan" loading="lazy">
         <div class="reveal">
@@ -258,7 +354,7 @@
     </section>
 
     <section id="contact" class="block wrap contact">
-      <h2 class="reveal"><span class="num">06</span> Contact</h2>
+      <h2 class="reveal"><span class="num">07</span> Contact</h2>
       <p class="big reveal">Hiring, or want to talk about backend, cloud or AI systems?</p>
       <div class="cta reveal">
         <a class="btn" href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn ↗</a>
@@ -282,6 +378,7 @@
       <div><dt>Role</dt><dd>Software Development Engineer 2 at Kickdrum, Bengaluru</dd></div>
       <div><dt>Experience</dt><dd>Full-time since July 2024, after a six-month internship</dd></div>
       <div><dt>Strengths</dt><dd>Backend and full-stack development, serverless AWS and infrastructure as code, LLM and MCP integrations</dd></div>
+      <div><dt>AI</dt><dd>LLM invoice parsing, natural language to SQL; works with Claude, ChatGPT, Gemini, Claude Code and Cursor</dd></div>
       <div><dt>Results</dt><dd>34% lower AWS spend, 85% less report overhead, 25% faster deployments</dd></div>
       <div><dt>Certified</dt><dd>AWS Machine Learning Engineer (Associate), AWS AI Practitioner</dd></div>
       <div><dt>Education</dt><dd>B.E. Computer Engineering, Thapar Institute, CGPA 8.60</dd></div>

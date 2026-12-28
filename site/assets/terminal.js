@@ -12,6 +12,7 @@
     resume: 'assets/Kunal-Madan-Resume.pdf',
     linkedin: 'https://www.linkedin.com/in/kunal-madan-a0643a1ba/',
     github: 'https://github.com/kunalm01',
+    leetcode: 'https://leetcode.com/u/kunalm01/',
     ballast: 'https://github.com/kunalm01/ballast',
     shushot: 'https://kunalm01.github.io/shushot/',
     overlap: 'https://kunalm01.github.io/overlap/',
@@ -21,6 +22,7 @@
   const commands = {
     help: () => [
       'about        who I am',
+      'ai           how I build with AI',
       'experience   where I have worked',
       'projects     things I have built',
       'skills       what I work with',
@@ -42,10 +44,16 @@
       'SDE 2 at Kickdrum in Bengaluru.',
       'I like the place where backend, cloud and AI meet.',
     ],
+    ai: () => [
+      'Built   LLM invoice parsing and natural language to SQL',
+      'Tools   Claude, Claude Code, ChatGPT, Gemini, Cursor',
+      'SDKs    Anthropic, OpenAI, MCP, LangChain',
+      'Result  85% less report overhead with a Python and Claude CLI workflow',
+    ],
     experience: () => [
       'Jul 2024 to now   SDE 1, then SDE 2, Kickdrum',
-      '  AI usage and cost analytics, MCP service with OAuth 2.0,',
-      '  AWS CDK infrastructure, event-driven alerting, React dashboards.',
+      '  Multi-tenancy, LLM invoice parsing, language-to-SQL,',
+      '  cloud cost analysers, AWS CDK, React dashboards.',
       'Jan to Jun 2024   SDE Intern, Kickdrum',
       '  Built BookNest, a multi-tenant hotel booking engine on Azure.',
     ],
@@ -67,7 +75,7 @@
       'AWS AI Practitioner (May 2025 to May 2028)',
       'Claude Certified Architect, Foundations (May to Nov 2026, expired)',
     ],
-    contact: () => ['LinkedIn: open linkedin', 'GitHub:   open github'],
+    contact: () => ['LinkedIn: open linkedin', 'GitHub:   open github', 'LeetCode: open leetcode'],
     resume: () => { document.querySelector('a[download]').click(); return ['Downloading resume…']; },
     theme: () => { window.portfolio.toggleTheme(); return ['Theme switched.']; },
     open: (name) => {
@@ -80,7 +88,8 @@
     arch: () => { document.getElementById('lab').scrollIntoView(); return ['Jumping to the architecture diagrams…']; },
     plain: () => { window.portfolio.setLens('plain'); return ['Now explaining in plain English.']; },
     tech: () => { window.portfolio.setLens('tech'); return ['Now explaining technically.']; },
-    hud: () => { window.portfolio.toggleHud(); return ['Toggling live page stats…']; },
+    // The panel takes focus when it opens; give it back so typing stays in the terminal
+    hud: () => { window.portfolio.toggleHud(); input.focus({ preventScroll: true }); return ['Toggling live page stats…']; },
     security: () => securityReport(),
     sudo: () => ['Nice try. You already have read access.'],
   };

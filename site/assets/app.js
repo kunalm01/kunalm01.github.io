@@ -23,7 +23,7 @@
     const change = document.startViewTransition(toggleTheme);
     change.ready.then(() => root.animate(
       { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
-      { duration: 620, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+      { duration: 420, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' },
     )).catch(() => { /* skipped: the theme has still changed */ });
     change.finished.finally(() => root.classList.remove('theme-wipe'));
   });
@@ -98,6 +98,7 @@
     ['Explain in plain English', () => window.portfolio.setLens('plain')],
     ['Explain technically', () => window.portfolio.setLens('tech')],
     ['Under the hood (live page stats)', () => window.portfolio.toggleHud()],
+    ['Go to AI engineering', go('ai')],
     ['Go to architecture', go('lab')],
     ['Go to experience', go('work')],
     ['Go to projects', go('projects')],
@@ -143,6 +144,7 @@
   }
   function showPalette() {
     if (typeof dialog.showModal !== 'function' || dialog.open) return;
+    document.querySelectorAll('dialog[open]').forEach((d) => d.close());
     input.value = '';
     matches = commands;
     selected = 0;
