@@ -12,9 +12,20 @@
     window.dispatchEvent(new Event('themechange'));
   }
   window.portfolio = { toggleTheme };
-  $('[data-theme-toggle]').addEventListener('click', () => {
-    if (document.startViewTransition && !reduced) document.startViewTransition(toggleTheme);
-    else toggleTheme();
+  const themeButton = $('[data-theme-toggle]');
+  themeButton.addEventListener('click', () => {
+    if (!document.startViewTransition || reduced) { toggleTheme(); return; }
+    const spot = themeButton.getBoundingClientRect();
+    const x = spot.left + spot.width / 2;
+    const y = spot.top + spot.height / 2;
+    const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.classList.add('theme-wipe');
+    const change = document.startViewTransition(toggleTheme);
+    change.ready.then(() => root.animate(
+      { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + reach + 'px at ' + x + 'px ' + y + 'px)'] },
+      { duration: 620, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+    )).catch(() => { /* skipped: the theme has still changed */ });
+    change.finished.finally(() => root.classList.remove('theme-wipe'));
   });
   $('[data-year]').textContent = String(new Date().getFullYear());
 

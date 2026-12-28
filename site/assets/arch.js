@@ -332,15 +332,51 @@
     frame = requestAnimationFrame(loop);
   }
 
+  // ---- Switching systems ---------------------------------------------------
+  // The old diagram slides out, then the new one assembles box by box
+  const EASE = 'cubic-bezier(.22, .8, .24, 1)';
+  let wanted = view;
+  let timer = 0;
+  let leaving = [];
+  function go(v) {
+    if (v === wanted) return;
+    const way = VIEWS.indexOf(v) > VIEWS.indexOf(wanted) ? 1 : -1;
+    wanted = v;
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(VIEWS[i] === v)); t.tabIndex = VIEWS[i] === v ? 0 : -1; });
+    if (motion.matches || !panel.animate) { show(v); return; }
+    const parts = [intro, stage, detail, under];
+    clearTimeout(timer);
+    leaving.forEach((a) => a.cancel());
+    leaving = parts.map((part) => part.animate(
+      [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: (-18 * way) + 'px 0' }],
+      { duration: 150, easing: 'ease-in', fill: 'forwards' },
+    ));
+    timer = setTimeout(() => {
+      show(v);
+      leaving.forEach((a) => a.cancel());
+      leaving = [];
+      [intro, detail, under].forEach((part, i) => part.animate(
+        [{ opacity: 0, translate: (18 * way) + 'px 0' }, { opacity: 1, translate: '0 0' }],
+        { duration: 320, delay: i * 50, easing: EASE, fill: 'backwards' },
+      ));
+      nodes.forEach((node, i) => node.animate(
+        [{ opacity: 0, scale: 0.86, translate: (14 * way) + 'px 8px' }, { opacity: 1, scale: 1, translate: '0 0' }],
+        { duration: 380, delay: i * 34, easing: 'cubic-bezier(.3, 1.3, .5, 1)', fill: 'backwards' },
+      ));
+      // The connecting lines appear once the boxes have landed
+      canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 260, easing: 'ease-out', fill: 'backwards' });
+    }, 150);
+  }
+
   // ---- Interaction ---------------------------------------------------------
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(VIEWS[i]));
+    t.addEventListener('click', () => go(VIEWS[i]));
     t.addEventListener('keydown', (e) => {
       const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!by) return;
       e.preventDefault();
       const to = (i + by + VIEWS.length) % VIEWS.length;
-      show(VIEWS[to]);
+      go(VIEWS[to]);
       tabs[to].focus();
     });
   });

@@ -15,16 +15,14 @@
 
   /* Plain English / Technical */
   function setLens(lens) {
+    if (root.dataset.lens !== lens) root.classList.add('lens-fade'); // new wording fades in
     root.dataset.lens = lens;
     try { localStorage.setItem('lens', lens); } catch (e) { /* storage blocked */ }
     $$('[data-lens-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lensSet === lens)));
     window.dispatchEvent(new CustomEvent('lenschange', { detail: lens }));
   }
   $$('[data-lens-set]').forEach((b) => b.addEventListener('click', () => {
-    const apply = () => setLens(b.dataset.lensSet);
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (document.startViewTransition && !calm) document.startViewTransition(apply);
-    else apply();
+    setLens(b.dataset.lensSet);
   }));
   setLens(root.dataset.lens === 'plain' ? 'plain' : 'tech');
   window.portfolio.setLens = setLens;

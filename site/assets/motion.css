@@ -1,0 +1,43 @@
+/* The gliding highlight behind the selected tab */
+.has-glider { position: relative; }
+.glider { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; opacity: 0; }
+.glider-move { transition: transform .42s cubic-bezier(.3, 1.22, .4, 1), width .42s cubic-bezier(.3, 1.22, .4, 1), height .3s, opacity .2s; }
+.has-glider > button, .has-glider > a { position: relative; z-index: 1; }
+.glider-pill { border-radius: 999px; background: var(--accent); box-shadow: 0 4px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+.glider-tab { background: var(--panel); box-shadow: inset 0 2px 0 var(--accent); }
+.glider-line { background: var(--accent); border-radius: 2px; }
+.arch-tabs.has-glider .arch-tab[aria-selected="true"],
+.lens-switch.has-glider button[aria-pressed="true"],
+.ed-tabs.has-glider button[aria-selected="true"] { background: transparent; box-shadow: none; }
+.arch-tabs.has-glider .arch-tab[aria-selected="true"] { border-color: transparent; }
+
+/* every button gives a little when pressed */
+button, .btn { transition-property: background-color, color, border-color, box-shadow, transform, translate, scale, opacity; }
+button:active, .btn:active { scale: .965; }
+button, .btn { transition-duration: .2s; }
+.theme-switch:active { scale: .94; }
+
+/* pop-ups ease in and out */
+.summary, .keys, .palette {
+  opacity: 0; translate: 0 16px; scale: .965;
+  transition: opacity .22s ease, translate .3s cubic-bezier(.22, .8, .24, 1), scale .3s cubic-bezier(.22, .8, .24, 1),
+    overlay .3s allow-discrete, display .3s allow-discrete;
+}
+.summary[open], .keys[open], .palette[open] { opacity: 1; translate: 0 0; scale: 1; }
+.summary::backdrop, .keys::backdrop, .palette::backdrop { opacity: 0; transition: opacity .3s ease, overlay .3s allow-discrete, display .3s allow-discrete; }
+.summary[open]::backdrop, .keys[open]::backdrop, .palette[open]::backdrop { opacity: 1; }
+@starting-style {
+  .summary[open], .keys[open], .palette[open] { opacity: 0; translate: 0 16px; scale: .965; }
+  .summary[open]::backdrop, .keys[open]::backdrop, .palette[open]::backdrop { opacity: 0; }
+}
+
+/* the live stats panel leaves as smoothly as it arrives */
+.hud { transition: opacity .22s ease, translate .25s ease, display .25s allow-discrete; }
+.hud[hidden] { opacity: 0; translate: 0 16px; }
+
+/* the new theme spreads out from the switch */
+.theme-wipe::view-transition-old(root), .theme-wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* plain English and technical wording fade over */
+.lens-fade .lens-plain, .lens-fade .lens-tech { animation: lens-in .45s cubic-bezier(.22, .8, .24, 1) both; }
+@keyframes lens-in { from { opacity: 0; filter: blur(5px); } }
