@@ -1,6 +1,6 @@
 // Hero background: code rain falling behind a 3D network, drawn on one 2D canvas.
-// Some of the network's nodes are code characters, and a falling line lights the node it
-// meets. The mouse nudges the network and reveals code around it; a click or tap ripples both.
+// A falling line lights the node it meets. The mouse nudges the network and reveals code
+// around it; a click or tap ripples both.
 (function () {
   'use strict';
 
@@ -112,9 +112,6 @@
   const ROW = 19;
   const TORCH = 160;
   const glyph = () => Math.floor(random() * GLYPHS.length);
-  const symbol = () => 10 + Math.floor(random() * (GLYPHS.length - 10)); // past the ten digits
-  const code = Array.from({ length: COUNT }, symbol); // characters worn by network nodes
-  const isCode = (i) => i < SHELL && i % 3 === 0;
   let columns = [];
   let cells = [];
   let rows = 0;
@@ -187,7 +184,6 @@
       const d = lines && lines.find((line) => Math.abs(line.head * ROW - sy[i]) <= ROW * 0.6);
       if (!d) continue;
       heat[i] = Math.max(heat[i], 0.55 * d.weight);
-      if (isCode(i) && random() < 0.2) code[i] = symbol();
     }
   }
 
@@ -505,19 +501,11 @@
       ctx.globalAlpha = GLOBE * (0.16 + 0.8 * ((b + 0.5) / BUCKETS));
       ctx.beginPath();
       for (const i of groups[b]) {
-        if (isCode(i)) continue;
         const size = 0.7 + 2 * depth[i] + heat[i] * 1.6;
         ctx.moveTo(sx[i] + size, sy[i]);
         ctx.arc(sx[i], sy[i], size, 0, TAU);
       }
       ctx.fill();
-    }
-    for (let i = 0; i < COUNT; i++) {
-      if (!isCode(i)) continue;
-      const h = (((small ? 8 : 11) + 9 * depth[i] + heat[i] * 4) * ROW) / 13;
-      const w = (h * cw) / ch;
-      ctx.globalAlpha = GLOBE * (Math.min(1, (0.25 + 0.75 * depth[i] + heat[i] * 0.4) * fade[i]));
-      ctx.drawImage(atlas, code[i] * cw, heat[i] > 0.25 ? ch : 0, cw, ch, sx[i] - w / 2, sy[i] - h / 2, w, h);
     }
     for (let i = 0; i < COUNT; i++) {
       if (heat[i] < 0.08) continue;
