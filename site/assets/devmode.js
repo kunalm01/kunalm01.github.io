@@ -64,7 +64,7 @@
       '#!/bin/sh',
       '# Three steps to get in touch',
       'curl -O https://kunalm01.github.io/assets/Kunal-Madan-Resume.pdf',
-      'open "https://www.linkedin.com/in/kunal-madan-a0643a1ba/"',
+      'open "https://www.linkedin.com/in/kunal-madan/"',
       'echo "Say hello, and tell me what you are building."',
     ],
   };

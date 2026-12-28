@@ -10,7 +10,7 @@
 
   const links = {
     resume: 'assets/Kunal-Madan-Resume.pdf',
-    linkedin: 'https://www.linkedin.com/in/kunal-madan-a0643a1ba/',
+    linkedin: 'https://www.linkedin.com/in/kunal-madan/',
     github: 'https://github.com/kunalm01',
     leetcode: 'https://leetcode.com/u/kunalm01/',
     ballast: 'https://github.com/kunalm01/ballast',

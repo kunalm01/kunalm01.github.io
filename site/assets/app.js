@@ -123,7 +123,7 @@
     ['Go to contact', go('contact')],
     ['Download resume', () => $('a[download]').click()],
     ['Switch light / dark', () => $('[data-theme-toggle]').click()],
-    ['Open LinkedIn', open('https://www.linkedin.com/in/kunal-madan-a0643a1ba/')],
+    ['Open LinkedIn', open('https://www.linkedin.com/in/kunal-madan/')],
     ['Open GitHub', open('https://github.com/kunalm01')],
     ['Open Ballast', open('https://github.com/kunalm01/ballast')],
     ['Open Shushot', open('https://kunalm01.github.io/shushot/')],
