@@ -81,7 +81,7 @@
     el.tabIndex = -1;
     el.focus({ preventScroll: true });
   };
-  const open = (url) => () => { window.open(url, '_blank', 'noopener'); };
+  const open = (url) => () => { window.open(url, '_blank', 'noopener,noreferrer'); };
   const commands = [
     ['30-second summary', () => window.portfolio.openSummary()],
     ['Explain in plain English', () => window.portfolio.setLens('plain')],

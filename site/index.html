@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>Kunal Madan · Software Engineer (Backend, Cloud, AI)</title>
   <meta name="description" content="Kunal Madan is a software engineer in Bengaluru building backend services, serverless systems on AWS and AI features.">
   <meta name="theme-color" content="#0f0d0a">
@@ -78,18 +79,22 @@
             <a class="btn btn-ghost" href="#projects">See what I've built</a>
           </div>
           <ul class="socials">
-            <li><a href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" rel="me noopener" target="_blank">LinkedIn ↗</a></li>
-            <li><a href="https://github.com/kunalm01" rel="me noopener" target="_blank">GitHub ↗</a></li>
-            <li><a href="https://leetcode.com/u/kunalm01/" rel="me noopener" target="_blank">LeetCode ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/kunalm01" rel="me noopener noreferrer" target="_blank">GitHub ↗</a></li>
+            <li><a href="https://leetcode.com/u/kunalm01/" rel="me noopener noreferrer" target="_blank">LeetCode ↗</a></li>
           </ul>
         </div>
 
         <div class="terminal reveal" data-terminal>
           <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>kunal@portfolio: ~</span></div>
           <div class="term-body" data-term-output role="log" aria-live="polite" tabindex="0" aria-label="Terminal output">
-            <p><span class="prompt">$</span> whoami</p>
-            <p>Kunal Madan, software engineer. Backend, cloud, full-stack, AI.</p>
-            <p class="muted js-only">Type <b>help</b> to explore, or tap a command below.</p>
+            <p class="boot"><span class="prompt">$</span> ./introduce kunal</p>
+            <p class="boot"><i aria-hidden="true">✓</i><b>role</b><span>Software Development Engineer 2</span></p>
+            <p class="boot"><i aria-hidden="true">✓</i><b>builds</b><span>backends, cloud systems, AI tools</span></p>
+            <p class="boot"><i aria-hidden="true">✓</i><b>now</b><span>AI usage and cost analytics</span></p>
+            <p class="boot"><i aria-hidden="true">✓</i><b>certified</b><span>AWS ML Engineer, AI Practitioner</span></p>
+            <p class="boot"><i aria-hidden="true">✓</i><b>off hours</b><span>small tools that fix real annoyances</span></p>
+            <p class="boot muted js-only">Ready. Tap a button below, or type <b>help</b>.</p>
           </div>
           <form class="term-form js-only" data-term-form autocomplete="off">
             <label for="term-input" class="prompt">$</label>
@@ -101,6 +106,7 @@
             <button type="button" data-cmd="projects">projects</button>
             <button type="button" data-cmd="skills">skills</button>
             <button type="button" data-cmd="contact">contact</button>
+            <button type="button" data-cmd="security">security</button>
           </div>
         </div>
       </div>
@@ -162,7 +168,7 @@
           </div>
           <p><span class="lens-tech">Finds wasted space and risks in Docker images, and shows the line to fix.</span><span class="lens-plain">Makes bloated software packages smaller.</span></p>
           <ul class="tags"><li>Python</li><li>Docker</li><li>GitHub Actions</li></ul>
-          <p class="links"><a href="https://kunalm01.github.io/ballast/" target="_blank" rel="noopener">Sample report ↗</a><a href="https://github.com/kunalm01/ballast" target="_blank" rel="noopener">Source ↗</a></p>
+          <p class="links"><a href="https://kunalm01.github.io/ballast/" target="_blank" rel="noopener noreferrer">Sample report ↗</a><a href="https://github.com/kunalm01/ballast" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
         </article>
 
         <article class="card reveal" data-tilt>
@@ -172,7 +178,7 @@
           </div>
           <p><span class="lens-tech">Redacts phone numbers, IDs, keys and faces in screenshots, right in your browser.</span><span class="lens-plain">Hides private details in screenshots. Nothing is uploaded.</span></p>
           <ul class="tags"><li>JavaScript</li><li>Tesseract.js</li><li>MediaPipe</li><li>Playwright</li></ul>
-          <p class="links"><a href="https://kunalm01.github.io/shushot/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/kunalm01/shushot" target="_blank" rel="noopener">Source ↗</a></p>
+          <p class="links"><a href="https://kunalm01.github.io/shushot/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/kunalm01/shushot" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
         </article>
 
         <article class="card reveal" data-tilt>
@@ -182,7 +188,7 @@
           </div>
           <p><span class="lens-tech">Shows the best meeting window across time zones, shared as one link.</span><span class="lens-plain">Finds a meeting time that works across countries.</span></p>
           <ul class="tags"><li>JavaScript</li><li>node:test</li><li>GitHub Pages</li></ul>
-          <p class="links"><a href="https://kunalm01.github.io/overlap/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/kunalm01/overlap" target="_blank" rel="noopener">Source ↗</a></p>
+          <p class="links"><a href="https://kunalm01.github.io/overlap/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/kunalm01/overlap" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
         </article>
 
         <article class="card reveal" data-tilt>
@@ -192,19 +198,19 @@
           </div>
           <p><span class="lens-tech">Read-only AWS scanner that puts a price on idle resources.</span><span class="lens-plain">Finds forgotten cloud resources that still cost money.</span></p>
           <ul class="tags"><li>Python</li><li>boto3</li><li>AWS</li></ul>
-          <p class="links"><a href="https://github.com/kunalm01/cloud-janitor" target="_blank" rel="noopener">Source ↗</a></p>
+          <p class="links"><a href="https://github.com/kunalm01/cloud-janitor" target="_blank" rel="noopener noreferrer">Source ↗</a></p>
         </article>
       </div>
 
       <div class="earlier reveal">
         <h3>More on GitHub</h3>
         <ul>
-          <li><a href="https://github.com/kunalm01/eng2hin-voice-translator" target="_blank" rel="noopener">Voice translator ↗</a><span>Live English speech to Hindi</span></li>
-          <li><a href="https://github.com/kunalm01/Vehicle-Classification" target="_blank" rel="noopener">Vehicle classification ↗</a><span>InceptionV3, six vehicle classes</span></li>
+          <li><a href="https://github.com/kunalm01/eng2hin-voice-translator" target="_blank" rel="noopener noreferrer">Voice translator ↗</a><span>Live English speech to Hindi</span></li>
+          <li><a href="https://github.com/kunalm01/Vehicle-Classification" target="_blank" rel="noopener noreferrer">Vehicle classification ↗</a><span>InceptionV3, six vehicle classes</span></li>
           <li><b>Movie recommender</b><span>Content-based recommendations</span></li>
-          <li><a href="https://github.com/kunalm01/Car-Price-Prediction" target="_blank" rel="noopener">Car price prediction ↗</a><span>Used-car price regression</span></li>
-          <li><a href="https://github.com/kunalm01/Calories-Burnt-Calculator" target="_blank" rel="noopener">Calories burnt calculator ↗</a><span>Regression with a Streamlit app</span></li>
-          <li><a href="https://github.com/kunalm01/Comment-Toxicity" target="_blank" rel="noopener">Comment toxicity ↗</a><span>LSTM text classifier</span></li>
+          <li><a href="https://github.com/kunalm01/Car-Price-Prediction" target="_blank" rel="noopener noreferrer">Car price prediction ↗</a><span>Used-car price regression</span></li>
+          <li><a href="https://github.com/kunalm01/Calories-Burnt-Calculator" target="_blank" rel="noopener noreferrer">Calories burnt calculator ↗</a><span>Regression with a Streamlit app</span></li>
+          <li><a href="https://github.com/kunalm01/Comment-Toxicity" target="_blank" rel="noopener noreferrer">Comment toxicity ↗</a><span>LSTM text classifier</span></li>
         </ul>
       </div>
     </section>
@@ -226,7 +232,7 @@
       <ul class="certs">
         <li class="reveal"><b>AWS Certified Machine Learning Engineer – Associate</b><span>Jan 2026 – Jan 2029</span></li>
         <li class="reveal"><b>AWS Certified AI Practitioner</b><span>May 2025 – May 2028</span></li>
-        <li class="reveal"><b>Claude Certified Architect – Foundations</b><span>Expired Nov 2026 (valid from May 2026) · <a href="https://verify.skilljar.com/c/kokipuezq4vk" target="_blank" rel="noopener">verify ↗</a></span></li>
+        <li class="reveal"><b>Claude Certified Architect – Foundations</b><span>Expired Nov 2026 (valid from May 2026) · <a href="https://verify.skilljar.com/c/kokipuezq4vk" target="_blank" rel="noopener noreferrer">verify ↗</a></span></li>
       </ul>
     </section>
 
@@ -235,8 +241,15 @@
       <div class="about-grid">
         <img class="portrait reveal" src="assets/portrait.jpg" width="640" height="640" alt="Portrait of Kunal Madan" loading="lazy">
         <div class="reveal">
-          <p>Computer Engineering graduate from Thapar Institute, where I got into AI and machine learning and spent a lot of time on data structures and algorithms (global rank under 3000 on GeeksforGeeks).</p>
-          <p>I joined Kickdrum as an intern in 2024 and now work as an SDE 2, where backend, cloud and AI meet.</p>
+          <p>I'm a software engineer in Bengaluru, working where backend, cloud and AI meet: getting messy usage data in, making it reliable, and making it useful to people and AI agents.</p>
+          <p>I studied Computer Engineering at Thapar Institute. That's where I got into AI and machine learning, built image classifiers and recommenders, and spent a lot of time on data structures and algorithms.</p>
+          <p>I joined Kickdrum as an intern in January 2024, picked up full-stack and DevOps work on the job, built a multi-tenant hotel booking engine, and now work as an SDE 2.</p>
+          <p>Outside work I like building small tools that solve one real annoyance from start to finish.</p>
+          <ul class="facts">
+            <li><b>Under 3000</b><span>global rank on GeeksforGeeks</span></li>
+            <li><b>2,000+ images</b><span>in a <a href="https://www.kaggle.com/datasets/kunalmadan/vehicle-multi-classification" target="_blank" rel="noopener noreferrer">vehicle dataset ↗</a> I put together</span></li>
+            <li><b>CGPA 8.60</b><span>B.E., Thapar Institute</span></li>
+          </ul>
         </div>
       </div>
       <div class="editor reveal" data-editor></div>
@@ -246,18 +259,18 @@
       <h2 class="reveal"><span class="num">06</span> Contact</h2>
       <p class="big reveal">Hiring, or want to talk about backend, cloud or AI systems?</p>
       <div class="cta reveal">
-        <a class="btn" href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn ↗</a>
         <a class="btn btn-ghost" href="assets/Kunal-Madan-Resume.pdf" download>Download resume</a>
       </div>
       <ul class="socials reveal">
-        <li><a href="https://github.com/kunalm01" rel="me noopener" target="_blank">GitHub ↗</a></li>
-        <li><a href="https://leetcode.com/u/kunalm01/" rel="me noopener" target="_blank">LeetCode ↗</a></li>
+        <li><a href="https://github.com/kunalm01" rel="me noopener noreferrer" target="_blank">GitHub ↗</a></li>
+        <li><a href="https://leetcode.com/u/kunalm01/" rel="me noopener noreferrer" target="_blank">LeetCode ↗</a></li>
       </ul>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>© <span data-year>2026</span> Kunal Madan. Plain HTML, CSS and JavaScript. No trackers, no cookies.</p>
+    <p>© <span data-year>2026</span> Kunal Madan. Plain HTML, CSS and JavaScript. No trackers, no cookies, strict content security policy. <a href="security.txt">security.txt</a></p>
     <p><button type="button" class="chip js-only" data-open-hud>Under the hood</button></p>
   </footer>
 
@@ -274,7 +287,7 @@
     <div class="cta">
       <a class="btn btn-small" href="assets/Kunal-Madan-Resume.pdf" download>Download resume</a>
       <button type="button" class="btn btn-small btn-ghost" data-copy-summary>Copy summary</button>
-      <a class="btn btn-small btn-ghost" href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-small btn-ghost" href="https://www.linkedin.com/in/kunal-madan-a0643a1ba/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
     <p data-copy-status aria-live="polite"></p>
   </dialog>

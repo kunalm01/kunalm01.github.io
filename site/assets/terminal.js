@@ -33,6 +33,7 @@
       'plain | tech change how things are explained',
       'hud          live stats about this page',
       'theme        switch light or dark',
+      'security     check this page, live',
       'clear        clear the screen',
     ],
     whoami: () => ['Kunal Madan, software engineer. Backend, cloud, full-stack, AI.'],
@@ -72,7 +73,7 @@
     open: (name) => {
       if (name === 'resume') return commands.resume();
       if (!Object.prototype.hasOwnProperty.call(links, name)) return ['Usage: open ' + Object.keys(links).join(' | ')];
-      window.open(links[name], '_blank', 'noopener');
+      window.open(links[name], '_blank', 'noopener,noreferrer');
       return ['Opening ' + name + '…'];
     },
     summary: () => { window.portfolio.openSummary(); return ['Opening summary…']; },
@@ -80,8 +81,35 @@
     plain: () => { window.portfolio.setLens('plain'); return ['Now explaining in plain English.']; },
     tech: () => { window.portfolio.setLens('tech'); return ['Now explaining technically.']; },
     hud: () => { window.portfolio.toggleHud(); return ['Toggling live page stats…']; },
+    security: () => securityReport(),
     sudo: () => ['Nice try. You already have read access.'],
   };
+
+  // Checked in this browser when you ask; "scripts" reads this page's own policy
+  function securityReport() {
+    const meta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    const policy = meta ? meta.content : '';
+    const outside = performance.getEntriesByType('resource').filter((r) => new URL(r.name, location.href).origin !== location.origin).length;
+    let injection = 'not enforced: no Trusted Types here';
+    if (window.trustedTypes) {
+      console.info('security: the blocked assignment below is a deliberate injection test');
+      try {
+        document.createElement('div').innerHTML = '<img src=x>';
+        injection = 'NOT blocked';
+      } catch (e) { injection = 'blocked by the browser'; }
+    }
+    const sameOrigin = /script-src 'self';/.test(policy);
+    const row = (ok, name, value) => (ok ? '✓ ' : '· ') + name.padEnd(16) + value;
+    return [
+      row(location.protocol === 'https:', 'transport', location.protocol === 'https:' ? 'HTTPS' : 'local preview, no TLS'),
+      row(sameOrigin, 'scripts', sameOrigin ? 'this origin only' : 'not restricted'),
+      row(injection.startsWith('blocked'), 'html injection', injection),
+      row(outside === 0, 'third parties', outside + ' requests'),
+      row(document.cookie === '', 'cookies', document.cookie ? 'present' : 'none'),
+      row(window.top === window.self, 'framing', window.top === window.self ? 'not framed' : 'framed'),
+      'Found a problem? open linkedin',
+    ];
+  }
 
   const history = [];
   let cursor = 0;
@@ -133,5 +161,14 @@
       if (hit && hit !== input.value) { e.preventDefault(); input.value = hit; }
     }
   });
+  // The opening lines arrive one after another, once
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lines = Array.from(output.querySelectorAll('.boot'));
+    lines.forEach((line, i) => {
+      line.classList.add('boot-wait');
+      setTimeout(() => line.classList.remove('boot-wait'), 500 + i * 320);
+    });
+  }
+
   root.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => run(b.dataset.cmd)));
 })();
