@@ -358,6 +358,7 @@
   }
 
   /* ---------- drawing ---------- */
+  const GLOBE = 0.9; // strength of the network, so it sits back from the text
   function project(ms, live) {
     const ry = angle + tiltX * 0.7;
     const rx = 0.32 + tiltY * 0.45;
@@ -427,7 +428,7 @@
         return view(x * cl - y * sl, x * sl + y * cl, z);
       };
       ctx.strokeStyle = colours.accent;
-      ctx.globalAlpha = 0.16 * fadeAt(centreX);
+      ctx.globalAlpha = GLOBE * (0.16 * fadeAt(centreX));
       ctx.setLineDash(n ? [2, 7] : []);
       ctx.beginPath();
       for (let i = 0; i <= 72; i++) {
@@ -444,7 +445,7 @@
       for (let i = 9; i >= 0; i--) {
         const p = at(head - sign * i * 0.045);
         const size = i ? 9 - i * 0.6 : 18;
-        ctx.globalAlpha = (1 - i / 10) * (0.35 + 0.65 * p[2]) * fadeAt(p[0]);
+        ctx.globalAlpha = GLOBE * ((1 - i / 10) * (0.35 + 0.65 * p[2]) * fadeAt(p[0]));
         ctx.drawImage(sprites[n ? 'accent-3' : 'accent-2'], p[0] - size / 2, p[1] - size / 2, size, size);
       }
     });
@@ -467,7 +468,7 @@
     for (let b = 0; b < BUCKETS; b++) {
       const list = paths[b];
       if (!list.length) continue;
-      ctx.globalAlpha = 0.04 + 0.34 * ((b + 0.5) / BUCKETS);
+      ctx.globalAlpha = GLOBE * (0.04 + 0.34 * ((b + 0.5) / BUCKETS));
       ctx.beginPath();
       for (let k = 0; k < list.length; k += 2) {
         ctx.moveTo(sx[list[k]], sy[list[k]]);
@@ -478,7 +479,7 @@
     ctx.strokeStyle = colours['accent-2'];
     ctx.lineWidth = 1.4;
     for (let k = 0; k < hot.length; k += 3) {
-      ctx.globalAlpha = Math.min(0.8, hot[k + 2]);
+      ctx.globalAlpha = GLOBE * (Math.min(0.8, hot[k + 2]));
       ctx.beginPath();
       ctx.moveTo(sx[hot[k]], sy[hot[k]]);
       ctx.lineTo(sx[hot[k + 1]], sy[hot[k + 1]]);
@@ -495,7 +496,7 @@
     ctx.fillStyle = colours.accent;
     for (let b = 0; b < BUCKETS; b++) {
       if (!groups[b].length) continue;
-      ctx.globalAlpha = 0.16 + 0.8 * ((b + 0.5) / BUCKETS);
+      ctx.globalAlpha = GLOBE * (0.16 + 0.8 * ((b + 0.5) / BUCKETS));
       ctx.beginPath();
       for (const i of groups[b]) {
         if (isCode(i)) continue;
@@ -509,13 +510,13 @@
       if (!isCode(i)) continue;
       const h = (((small ? 8 : 11) + 9 * depth[i] + heat[i] * 4) * ROW) / 13;
       const w = (h * cw) / ch;
-      ctx.globalAlpha = Math.min(1, (0.25 + 0.75 * depth[i] + heat[i] * 0.4) * fade[i]);
+      ctx.globalAlpha = GLOBE * (Math.min(1, (0.25 + 0.75 * depth[i] + heat[i] * 0.4) * fade[i]));
       ctx.drawImage(atlas, code[i] * cw, heat[i] > 0.25 ? ch : 0, cw, ch, sx[i] - w / 2, sy[i] - h / 2, w, h);
     }
     for (let i = 0; i < COUNT; i++) {
       if (heat[i] < 0.08) continue;
       const size = 10 + heat[i] * 20;
-      ctx.globalAlpha = heat[i] * 0.7 * fade[i];
+      ctx.globalAlpha = GLOBE * (heat[i] * 0.7 * fade[i]);
       ctx.drawImage(sprites['accent-2'], sx[i] - size / 2, sy[i] - size / 2, size, size);
     }
   }
@@ -528,12 +529,12 @@
       const back = Math.max(0, p.t - 0.35);
       const level = (0.35 + 0.65 * (depth[p.a] + (depth[p.b] - depth[p.a]) * p.t)) * fadeAt(x);
       ctx.strokeStyle = colours[p.tone];
-      ctx.globalAlpha = level * 0.75;
+      ctx.globalAlpha = GLOBE * (level * 0.75);
       ctx.beginPath();
       ctx.moveTo(sx[p.a] + (sx[p.b] - sx[p.a]) * back, sy[p.a] + (sy[p.b] - sy[p.a]) * back);
       ctx.lineTo(x, y);
       ctx.stroke();
-      ctx.globalAlpha = level;
+      ctx.globalAlpha = GLOBE * (level);
       ctx.drawImage(sprites[p.tone], x - 8, y - 8, 16, 16);
     }
   }
@@ -547,7 +548,7 @@
       const d = Math.hypot(sx[i] - mouseX, sy[i] - mouseY);
       if (d > 150) continue;
       links += 1;
-      ctx.globalAlpha = (1 - d / 150) * 0.55 * fade[i];
+      ctx.globalAlpha = GLOBE * ((1 - d / 150) * 0.55 * fade[i]);
       ctx.beginPath();
       ctx.moveTo(mouseX, mouseY);
       ctx.lineTo(sx[i], sy[i]);
@@ -562,7 +563,7 @@
         const size = ripple.size - k * 26;
         if (size <= 0) continue;
         ctx.lineWidth = k ? 1 : 2;
-        ctx.globalAlpha = ripple.strength * (k ? 0.2 : 0.5);
+        ctx.globalAlpha = GLOBE * (ripple.strength * (k ? 0.2 : 0.5));
         ctx.beginPath();
         ctx.arc(ripple.x, ripple.y, size, 0, TAU);
         ctx.stroke();
