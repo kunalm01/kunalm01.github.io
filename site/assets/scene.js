@@ -139,6 +139,8 @@
     });
   }
 
+  // The rain is heaviest on the left and thins out towards the network on the right
+  const side = (c) => Math.max(0, Math.min(1, (offset + (c + 0.5) * COL) / width));
   function drop(first) {
     const len = 7 + Math.floor(random() * 11);
     return {
@@ -156,16 +158,17 @@
     cells = [];
     for (let c = 0; c < count; c++) {
       cells.push(Array.from({ length: rows }, glyph));
-      columns.push(random() < 0.6 ? drop(true) : null);
+      columns.push(Array.from({ length: Math.floor(2.1 - 2 * side(c) + random()) }, () => drop(true)));
     }
   }
   function moveRain(ms) {
     for (let c = 0; c < columns.length; c++) {
-      const d = columns[c];
-      if (!d) continue;
-      d.head += (d.speed * ms) / 1000;
-      if (d.head - d.len > rows) columns[c] = drop(false);
-      if (random() < ms * 0.0014) cells[c][Math.floor(random() * rows)] = glyph();
+      const lines = columns[c];
+      for (let k = 0; k < lines.length; k++) {
+        lines[k].head += (lines[k].speed * ms) / 1000;
+        if (lines[k].head - lines[k].len > rows) lines[k] = drop(false);
+      }
+      if (lines.length && random() < ms * 0.0014) cells[c][Math.floor(random() * rows)] = glyph();
     }
     // Characters under the mouse keep changing
     if (!hasMouse) return;
@@ -179,8 +182,9 @@
   function lightNodes() {
     for (let i = 0; i < COUNT; i++) {
       if (depth[i] < 0.55) continue;
-      const d = columns[Math.floor((sx[i] - offset) / COL)];
-      if (!d || Math.abs(d.head * ROW - sy[i]) > ROW * 0.6) continue;
+      const lines = columns[Math.floor((sx[i] - offset) / COL)];
+      const d = lines && lines.find((line) => Math.abs(line.head * ROW - sy[i]) <= ROW * 0.6);
+      if (!d) continue;
       heat[i] = Math.max(heat[i], 0.55 * d.weight);
       if (isCode(i) && random() < 0.2) code[i] = glyph();
     }
@@ -194,15 +198,16 @@
     const top = document.documentElement.dataset.theme === 'light' ? 0.7 : 0.68;
     const columnX = (c) => offset + c * COL + (COL - cw / ratio) / 2;
     for (let c = 0; c < columns.length; c++) {
-      const d = columns[c];
-      if (!d) continue;
       const x = columnX(c);
-      const end = Math.min(rows - 1, Math.ceil(d.head));
-      for (let r = Math.max(0, Math.floor(d.head - d.len)); r <= end; r++) {
-        const behind = d.head - r;
-        const level = behind < 0 ? 1 + behind : Math.pow(Math.max(0, 1 - behind / d.len), 1.5);
-        if (level <= 0.02) continue;
-        drawGlyph(c, r, x, r * ROW, behind < 1, top * d.weight * level * (behind < 1 ? 1.6 : 0.9));
+      const strength = top * (1.25 - 0.55 * side(c));
+      for (const d of columns[c]) {
+        const end = Math.min(rows - 1, Math.ceil(d.head));
+        for (let r = Math.max(0, Math.floor(d.head - d.len)); r <= end; r++) {
+          const behind = d.head - r;
+          const level = behind < 0 ? 1 + behind : Math.pow(Math.max(0, 1 - behind / d.len), 1.5);
+          if (level <= 0.02) continue;
+          drawGlyph(c, r, x, r * ROW, behind < 1, strength * d.weight * level * (behind < 1 ? 1.6 : 0.9));
+        }
       }
     }
     if (!live) return;
@@ -264,7 +269,7 @@
   }
   function applyVeil() {
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.globalAlpha = width < 700 ? 0.86 : 0.8;
+    ctx.globalAlpha = width < 700 ? 0.82 : 0.73;
     ctx.drawImage(veil, 0, 0, veil.width / VEIL_SCALE, veil.height / VEIL_SCALE);
     ctx.globalCompositeOperation = 'source-over';
   }
