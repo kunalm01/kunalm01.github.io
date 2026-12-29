@@ -13,6 +13,7 @@
     linkedin: 'https://www.linkedin.com/in/kunal-madan/',
     github: 'https://github.com/kunalm01',
     leetcode: 'https://leetcode.com/u/kunalm01/',
+    knowyourcode: 'https://knowyourcode.pages.dev',
     ballast: 'https://github.com/kunalm01/ballast',
     shushot: 'https://kunalm01.github.io/shushot/',
     overlap: 'https://kunalm01.github.io/overlap/',
@@ -58,11 +59,11 @@
       '  Built BookNest, a multi-tenant hotel booking engine on Azure.',
     ],
     projects: () => [
+      'knowyourcode    find your risky code',
       'Ballast         slim Docker images',
       'Shushot         redact screenshots',
-      'Overlap         meeting time finder',
       'Cloud Janitor   find idle AWS resources',
-      'Try: open shushot',
+      'Try: open knowyourcode',
     ],
     skills: () => [
       'Python, TypeScript, JavaScript, Java, SQL, C++',
