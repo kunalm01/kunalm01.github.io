@@ -126,6 +126,7 @@
     ['Open LinkedIn', open('https://www.linkedin.com/in/kunal-madan/')],
     ['Open GitHub', open('https://github.com/kunalm01')],
     ['Open knowyourcode', open('https://knowyourcode.pages.dev')],
+    ['Open Redmargin', open('https://kunalm01.github.io/redmargin/')],
     ['Open Ballast', open('https://github.com/kunalm01/ballast')],
     ['Open Shushot', open('https://kunalm01.github.io/shushot/')],
     ['Open Overlap', open('https://kunalm01.github.io/overlap/')],

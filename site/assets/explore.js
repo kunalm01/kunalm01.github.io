@@ -75,6 +75,7 @@
     devops: ['Internship', 'DevOps elective: Terraform, Docker, EKS and Jenkins'],
     booknest: ['Internship', 'BookNest, a multi-tenant hotel booking engine on Azure'],
     knowyourcode: ['Project', 'knowyourcode, a map of the parts of a codebase that can bite you'],
+    redmargin: ['Project', 'Redmargin, checks whether a coding agent followed your rules'],
     ballast: ['Project', 'Ballast, a Docker image analyser with a GitHub Action'],
     shushot: ['Project', 'Shushot, in-browser screenshot redaction'],
     overlap: ['Project', 'Overlap, a time-zone meeting finder'],
@@ -84,7 +85,7 @@
   };
   const evidence = {
     Python: ['infra', 'reports', 'knowyourcode', 'ballast', 'janitor'],
-    TypeScript: ['savings', 'knowyourcode', 'intern'],
+    TypeScript: ['savings', 'knowyourcode', 'redmargin', 'intern'],
     JavaScript: ['ui', 'shushot', 'overlap', 'site'],
     Java: ['booknest', 'intern'],
     SQL: ['booknest'],
@@ -102,9 +103,9 @@
     PostgreSQL: ['infra', 'knowyourcode'],
     'Schema design': ['booknest'],
     'Query optimisation': ['booknest'],
-    React: ['ui', 'knowyourcode', 'booknest'],
+    React: ['ui', 'knowyourcode', 'redmargin', 'booknest'],
     'Next.js': ['ui'],
-    FastAPI: ['knowyourcode', 'sync'],
+    FastAPI: ['knowyourcode', 'redmargin', 'sync'],
     Redux: ['booknest'],
     HTML: ['site', 'overlap', 'shushot'],
     CSS: ['site', 'overlap', 'shushot'],
@@ -112,7 +113,7 @@
     MCP: ['mcp'],
     'GenAI applications': ['ai'],
     'Prompt engineering': ['reports'],
-    'Claude Code': ['reports', 'knowyourcode', 'site'],
+    'Claude Code': ['reports', 'knowyourcode', 'redmargin', 'site'],
     Cursor: ['ui'],
   };
 

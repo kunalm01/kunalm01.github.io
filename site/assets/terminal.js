@@ -14,6 +14,7 @@
     github: 'https://github.com/kunalm01',
     leetcode: 'https://leetcode.com/u/kunalm01/',
     knowyourcode: 'https://knowyourcode.pages.dev',
+    redmargin: 'https://kunalm01.github.io/redmargin/',
     ballast: 'https://github.com/kunalm01/ballast',
     shushot: 'https://kunalm01.github.io/shushot/',
     overlap: 'https://kunalm01.github.io/overlap/',
@@ -60,9 +61,9 @@
     ],
     projects: () => [
       'knowyourcode    find your risky code',
+      'Redmargin       check agent rules',
       'Ballast         slim Docker images',
       'Shushot         redact screenshots',
-      'Cloud Janitor   find idle AWS resources',
       'Try: open knowyourcode',
     ],
     skills: () => [
